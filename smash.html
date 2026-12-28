@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id),canvas=$('c'),ctx=canvas.getContext('2d'
 const pets=['Panda','Bunny','Fox','Dragon','Penguin','Alien','Cat','Honey Bear','Frog','Koala','Mushroom','Axolotl','Tiger','Pirate Pup','Ghost','Octopus','Lion','Strawberry'],pics=[1,2,7,6,0,3,4,5,8,9,10,11,12,13,14,15,16,17].map(i=>{let im=new Image;im.src=assets[i+'.webp'];return im}),tools=['Steel • Balanced','Solar • Heavy','Prism • Light','Spike • Piercing'],metals=['#b7dbff','#ffcf36','#fb75ff','#ff6552'],cost=[0,20,45,80,0,30,15,35,10,25,45,50,55,65,60,75,95,40],prices=[0,25,65,45],power=[2,5,1,2],speed=[.235,.36,.15,.30]
 pets.push('King Panda','Star Fox');pics.push(pics[0],pics[2]);tools.push('Frost • Swift','Nova • Heavy');metals.push('#61ffe1','#e2aaff');power.push(2,7);speed.push(.19,.45)
 const worlds=['Sunset City','Polar Peaks','Moon Station','Lava Ridge']
-let perfect=false
+let twin=0,perfect=false
 function chest(claim=false){
  if(mode!=='ready')return
  let d=new Date().toDateString(),pool=[[0,18],[0,19],[1,4],[1,5]].filter(([k,i])=>!(k?p.tools:p.pets).includes(i))
@@ -69,8 +69,8 @@ function enchanted(r){
  ctx.restore()
 }
 function ready(){$('daily').hidden=$('ranks').hidden=false;$('daily').textContent=p.day===new Date().toDateString()?'Daily':'Daily ✦';clearRelic();dry=shake=0;wound=fallen=0;mode='ready';depth=0;hp=3;rage=warning=anim=flash=0;particles=[];labels=[];$('hud').innerHTML='<small>M O C H U</small><h1>SMASH!</h1><p>BEST '+p.best+' • FLOOR '+(p.deep||0)+'</p>';$('lives').textContent='♥♥♥';$('shop').hidden=false;$('pause').textContent='How to play';cue('HOLD TO SMASH',tools[p.tool].split(' •')[0]+' • Lift on red');save()}
-function start(){$('daily').hidden=$('ranks').hidden=true;perfect=false;wound=fallen=0;mode='play';depth=points=heat=combo=earned=rage=warning=delay=elapsed=0;next=7;hp=3;$('hud').innerHTML='<small id=floor></small><div id=score></div><div id=bar><div id=heat></div></div><small id=stat></small>';$('shop').hidden=true;$('pause').textContent='Pause';hud()}
-function hud(){$('lives').textContent='♥'.repeat(hp)+'♡'.repeat(3-hp);$('score').textContent=points.toLocaleString();$('floor').textContent=worlds[Math.floor(depth/100)%4]+' • FLOOR '+depth+' • '+Math.floor(elapsed)+'s';$('heat').style.width=(rage?rage/3.2*100:heat)+'%';$('stat').textContent=rage?'OVERDRIVE ×3':['GLASS','CONCRETE','ARMOR'][material(depth)]+' • '+(durability(depth)-wound)+' HP • '+combo+'×';if(warning)cue('RELEASE!',releaseWindow(depth).toFixed(2)+'s • Stay off until clear','#f32954');else if(rage)cue('SMASH EVERYTHING','Traps disabled • Triple points','#b32af4');else cue(held?'SMASH!':'HOLD TO SMASH',held?'Lift on red':'Press anywhere on the tower')}
+function start(){$('daily').hidden=$('ranks').hidden=true;perfect=false;wound=fallen=0;mode='play';twin=0;depth=points=heat=combo=earned=rage=warning=delay=elapsed=0;next=7;hp=3;$('hud').innerHTML='<small id=floor></small><div id=score></div><div id=bar><div id=heat></div></div><small id=stat></small>';$('shop').hidden=true;$('pause').textContent='Pause';hud()}
+function hud(){$('lives').textContent='♥'.repeat(hp)+'♡'.repeat(3-hp);$('score').textContent=points.toLocaleString();$('floor').textContent=worlds[Math.floor(depth/100)%4]+' • FLOOR '+depth+' • '+Math.floor(elapsed)+'s';$('heat').style.width=(rage?rage/3.2*100:heat)+'%';$('stat').textContent=rage?'OVERDRIVE ×3':['GLASS','CONCRETE','ARMOR'][material(depth)]+' • '+(durability(depth)-wound)+' HP • '+combo+'×';if(warning)cue(twin?'RELEASE '+twin+'/2':'RELEASE!',releaseWindow(depth).toFixed(2)+'s • '+(twin===1?'Next laser in 2 floors':'Stay off until clear'),'#f32954');else if(rage)cue('SMASH EVERYTHING','Traps disabled • Triple points','#b32af4');else if(twin===1)cue(held?'SMASH!':'HOLD AGAIN','Second laser in '+(next-depth)+' floors');else cue(held?'SMASH!':'HOLD TO SMASH',held?'Lift on red':'Press anywhere on the tower')}
 function down(){if(panel.open||mode==='end')return;unlock();if(mode==='ready')start();perfect=false;held=true;hud()}
 function up(real=false){if(real&&held&&warning>0&&warning<=.18)perfect=true;pace=0;pointer=null;held=false;if(mode==='play')hud()}
 canvas.onpointerdown=e=>{if(pointer!==null)return;pointer=e.pointerId;canvas.setPointerCapture(pointer);down()};canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{if(e.pointerId===pointer)up(e.type==='pointerup')}
@@ -102,7 +102,7 @@ if(mood==='wild'||mood==='happy'){oval(0,-76,10,6+stage,ink);oval(0,-73,6,2.7+st
 if(mood==='hurt')arc(0,-74,7,-7,ink,3)
 ctx.restore()
 }
-function releaseWindow(n){return .58+.97*Math.exp(-n/135)}
+function releaseWindow(n){return .46+.89*Math.exp(-n/80)}
 function smash(){
 pace=time-lastStrike<.27?pace+1:1;lastStrike=time;
 
@@ -115,20 +115,26 @@ wound=0;fallen=.16;let total=0;thump()
 strikeSkin=count>1?relic:null;if(count>1){pop('+'+count+' FLOORS!',relic.color);shake=.24;tone(180,24,.5,.32,'triangle');clearRelic()}
 for(let step=0;step<count;step++){depth++;combo++;
 if(depth%25===0){earned+=20;p.money+=20;pop('VAULT +20','#ffdf68');tone(840,1820,.3)}
-if(hp<3&&Math.random()<.015){hp++;pop('+1 HEART','#ff97bb')}
+if(hp<3&&Math.random()<(depth<100?.015:.006)){hp++;pop('+1 HEART','#ff97bb')}
 let n=(10+Math.min(30,combo))*(rage?3:1);points+=n;total+=n;if(depth%4===0){earned++;p.money++}if(!rage)heat=Math.min(100,heat+3);if(heat>=100){rage=3.2;heat=0;tone(210,1400,.48,.21,'triangle');pop('OVERDRIVE!','#ffe355')}
 p.deep=Math.max(p.deep||0,depth);p.best=Math.max(p.best,points);if(depth%30===0){earned+=5;p.money+=5;pop('ZONE '+(1+depth/30)+' • +5 COINS','#ffde6b');tone(420,1250,.45,.16)}}
 for(let i=0;i<(count>1?60:23);i++)particles.push({x:X+(Math.random()-.5)*200*S,y:Y,vx:(Math.random()-.5)*730*S,vy:-(80+Math.random()*440)*S,t:.65+Math.random()*.28,c:['#ffcf55','#97edff','#ec7cff','#fff'][i%4],w:3+Math.random()*10})
 if(count===1&&combo%5===0)pop(combo+'× COMBO','#fff');else if(count===1)pop('+'+total,'#ffdf50')
 save()
-if(depth>=next){next=depth+5+Math.floor(Math.random()*6);if(!rage){perfect=false;warning=releaseWindow(depth);tone(480,270,.33,.18,'square');tone(580,270,.25,.12,'triangle',.32)}}
+if(depth>=next){next=depth+Math.max(3,6-Math.floor(depth/60))+Math.floor(Math.random()*4);
+if(rage)twin=0
+else{
+if(twin===1)twin=2
+else if(twin===2)twin=0
+else if(depth>=50&&Math.random()<Math.min(.45,.22+depth/900)){twin=1;next=depth+2}
+perfect=false;warning=releaseWindow(depth);tone(480,270,.33,.18,'square');tone(580,270,.25,.12,'triangle',.32)}}
 hud()}
 function tick(dt){if(relic&&relic.secs&&activated&&!warning){ttl=Math.max(0,ttl-dt);if(!ttl)clearRelic();else banner()}elapsed+=dt;$('floor').textContent=worlds[Math.floor(depth/100)%4]+' • FLOOR '+depth+' • '+Math.floor(elapsed)+'s';delay-=dt;if(rage){rage=Math.max(0,rage-dt);$('heat').style.width=rage/3.2*100+'%';if(!rage)hud()}
 if(warning){if(warning<=.18&&held)cue('RELEASE NOW!', 'PERFECT • ×2','#ae45e1');warning=Math.max(0,warning-dt);if(!warning){if(held){hp--;heat=combo=0;flash=.36;tone(210,22,.55,.25,'sawtooth');pop('−1 HEART','#ff8188');if(!hp)return end(false)}else{heat=Math.min(99,heat+8);points+=perfect?200:100;p.best=Math.max(p.best,points);save();smile=time+.64;rollRelic();pop(perfect?'PERFECT +200':'DODGE +100','#81ffce');tone(760,1400,.23,.12)}delay=.14;hud()}return}
 if(held&&delay<=0)smash()}
 function show(html){up();panel.innerHTML=html;if(!panel.open)panel.showModal()}
 function end(win){clearRelic();mode='end';p.best=Math.max(p.best,points);if(win){earned+=15;p.money+=15}save();tone(win?400:255,win?1600:54,.65,.21);show('<small>'+depth+' FLOORS • '+Math.ceil(elapsed)+' SEC</small><h2>'+(win?'Tower smashed!':'Tower wins!')+'</h2><h1>'+points+'</h1><p>Best '+p.best+' • Deepest '+p.deep+'<br>+'+earned+' coins</p><button class=yellow onclick="panel.close();ready();start()">Play again</button><button onclick="panel.close();ready()">Home</button>')}
-function pause(){if(panel.open||mode==='end')return;show('<h2>'+(mode==='play'?'Paused':'Mochu Smash')+'</h2><p>Hold to break floors. On red, release before the laser closes. Hold again when the red clears.</p><p>Lift in the final 0.18s for Perfect Release: 200 points instead of 100. Vaults pay 20 coins every 25 floors. Random hearts heal you. Worlds change every 100 floors. Mythic Aurora breaks 25 floors. In Overdrive, keep smashing! Blue glass: 1 HP. Concrete: 4 HP. Striped armor: 7 HP. Pick your hammer in the Locker. Endless tower. Every 30 floors earns 5 bonus coins.</p><p>Dodge lasers for a random hammer. Guaranteed by the third eligible dodge. Timers start on your first hit and pause on red. Volt: 4s of speed. Comet: 4 floors. Inferno: 3s of armor smashing. Titan: 10 floors. Keep your three hearts as long as you can.</p><button class=yellow onclick="panel.close()">Got it</button>')}
+function pause(){if(panel.open||mode==='end')return;show('<h2>'+(mode==='play'?'Paused':'Mochu Smash')+'</h2><p>Hold to break floors. On red, release before the laser closes. Hold again when the red clears. From floor 50, double lasers can strike two floors apart. Release twice. Hearts become rarer after 100.</p><p>Lift in the final 0.18s for Perfect Release: 200 points instead of 100. Vaults pay 20 coins every 25 floors. Random hearts heal you. Worlds change every 100 floors. Mythic Aurora breaks 25 floors. In Overdrive, keep smashing! Blue glass: 1 HP. Concrete: 4 HP. Striped armor: 7 HP. Pick your hammer in the Locker. Endless tower. Every 30 floors earns 5 bonus coins.</p><p>Dodge lasers for a random hammer. Guaranteed by the third eligible dodge. Timers start on your first hit and pause on red. Volt: 4s of speed. Comet: 4 floors. Inferno: 3s of armor smashing. Titan: 10 floors. Keep your three hearts as long as you can.</p><button class=yellow onclick="panel.close()">Got it</button>')}
 $('pause').onclick=pause;document.onvisibilitychange=()=>{if(document.hidden&&mode==='play')pause()};panel.oncancel=e=>{if(mode==='end')e.preventDefault()}
 $('audio').onclick=()=>{unlock();p.mute=!p.mute;save();tone(420,910,.24)}
 function hammer(ctx,id){ctx.save();function rect(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}let mag=[1,1.26,.73,1.04,.85,1.32][id],len=[99,104,94,103,94,106][id]
