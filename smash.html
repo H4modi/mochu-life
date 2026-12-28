@@ -249,12 +249,19 @@ pace=time-lastStrike<.27?pace+1:1;lastStrike=time;
 
 let id=duel?0:p.tool,k=material(depth),force=id===3&&k===2?7:power[id]
 let extra=carry;let count=extra||relic?.floors||1;carry=0;if(extra)force=7
+let exotic=!extra&&!relic&&id>=8
+if(exotic){
+ if(id===9&&wound)force=4
+ if(id===10&&k===2)force=7
+ if(id===11){force=1+Math.floor(Math.random()*6);pop('ROLL '+force,'#ffcb7a')}
+ if(id===13&&p.mastery[weapon]%5===0){count=3;force=7}
+}
 if(relic){activated=true;force=relic.force||7}
-delay=rage?.115:(relic?.pace||speed[id]);hitTime=Math.min(.22,delay);anim=hitTime
+delay=rage?.115:(relic?.pace||(id===8&&!k?.11:speed[id]));hitTime=Math.min(.22,delay);anim=hitTime
 if(!rage&&wound+force<durability(depth)){wound+=force;save();tone(380,69,.14,.13,'triangle');tone(150,53,.12,.15);hud();return}
 wound=0;fallen=.16;let total=0
-if(count>1&&!extra){pop('+'+count+' FLOORS!',relic.color);shake=.24;tone(180,24,.5,.32,'triangle');clearRelic()}
-for(let step=0;step<count;step++){depth++;combo++;grow();
+if(count>1&&!extra){pop('+'+count+' FLOORS!',relic?.color||'#c485ff');shake=.24;tone(180,24,.5,.32,'triangle');clearRelic()}
+for(let step=0;step<count;step++){depth++;combo++;grow();if(exotic&&id===12&&depth%5===0){earned+=mult;p.money+=mult}
 if(depth%25===0){earned+=20*mult;p.money+=20*mult;pop('VAULT +'+20*mult,'#ffdf68');tone(840,1820,.3)}
 let n=(10+Math.min(30,combo))*(rage?3:1);points+=n;total+=n;if(depth%4===0){earned+=mult;p.money+=mult}if(!duel&&!rage)heat=Math.min(100,heat+3);if(heat>=100&&!duel){rage=3.2;heat=0;tone(210,1400,.48,.21,'triangle');pop('OVERDRIVE!','#ffe355')}
 if(depth>(p.deep||0))p.recordPet=p.pet;p.deep=Math.max(p.deep||0,depth);p.best=Math.max(p.best,points);if(depth%30===0){earned+=5*mult;p.money+=5*mult;pop('ZONE '+(1+depth/30)+' • +'+5*mult+' COINS','#ffde6b');tone(420,1250,.45,.16)}if(depth===1000){carry=count-step-1;break}}
@@ -346,10 +353,10 @@ if(mode!=='ready')return
 let scroll=panel.open&&tab===k?panel.scrollTop:0;tab=k
 let names=k?tools:pets,list=k?p.tools:p.pets,pr=k?prices:cost,sel=k?p.tool:p.pet
 let cards=names.map((n,i)=>{
-if(k&&i>=6&&!list.includes(i))return '';let owned=list.includes(i),on=sel===i,locked=!owned&&(pr[i]==null||p.money<pr[i])
-return '<button class="tile '+(on?'chosen':'')+'" '+(locked?'disabled':'')+' onclick="buy('+k+','+i+')">'+(k?'<canvas width="256" height="170" id="hammer'+i+'"></canvas>':'<img alt="" src="'+pics[i].src+'">')+'<b>'+n.split(' •')[0]+'</b>'+(k?'<div class="desc">'+['Balanced for every floor','Heavy • One-hit concrete','Light • Fastest on glass','Spiked • 7 vs armor','Swift • Light impact','Slow • Breaks armor','Eclipse • Gravity','Tempest • Wind'][i]+'</div><div class="spec">Power '+power[i]+' · '+Math.round(speed[i]*1000)+' ms</div>':'<small>Lv '+stage(i)+'</small>')+'<span>'+(on?'Equipped':owned?'Equip':pr[i]==null?'Daily chest':'● '+pr[i])+'</span></button>'}).join('')
+if(k&&i>=6&&i<8&&!list.includes(i))return '';let owned=list.includes(i),on=sel===i,locked=!owned&&(pr[i]==null||p.money<pr[i])
+return '<button class="tile '+(on?'chosen':'')+'" '+(locked?'disabled':'')+' onclick="buy('+k+','+i+')">'+(k?'<canvas width="256" height="170" id="hammer'+i+'"></canvas>':'<img alt="" src="'+pics[i].src+'">')+'<b>'+n.split(' •')[0]+'</b>'+(k?'<div class="desc">'+['Balanced for every floor','Heavy • One-hit concrete','Light • Fastest on glass','Spiked • 7 vs armor','Swift • Light impact','Slow • Breaks armor','Eclipse • Gravity','Tempest • Wind',...oddities.map(a=>a[4])][i]+'</div><div class="spec">Power '+power[i]+' · '+Math.round(speed[i]*1000)+' ms</div>':'<small>Lv '+stage(i)+'</small>')+'<span>'+(on?'Equipped':owned?'Equip':pr[i]==null?'Daily chest':'● '+pr[i])+'</span></button>'}).join('')
 show('<div class="shelf"><div class="top">Locker <em>● '+p.money+'</em><button aria-label="Close" onclick="panel.close()">✕</button></div><nav><button onclick="locker(1)" class="'+(k?'yellow':'')+'">Hammers</button><button onclick="locker(0)" class="'+(!k?'yellow':'')+'">Heroes · 30</button></nav></div><div class="tiles '+(k?'':'heroes')+'">'+cards+'</div>'+(k?'<p style="font-size:12px">Tap an unlocked hammer to hear it. Two hidden hammers reward depth and perfect releases.</p>':''))
-if(k){panel.insertAdjacentHTML('beforeend','<small>IN-RUN TRANSFORMATIONS</small><div class="tiles">'+relics.map((r,i)=>'<div class="tile"><canvas width=256 height=170 id="hammer'+(i+8)+'"></canvas><b>'+r.name+'</b><div class="spec">'+(r.floors?r.floors+' floors':r.secs+' seconds')+'</div></div>').join('')+'</div>')}
+if(k){panel.insertAdjacentHTML('beforeend','<small>IN-RUN TRANSFORMATIONS</small><div class="tiles">'+relics.map((r,i)=>'<div class="tile"><canvas width=256 height=170 id="hammer'+(i+14)+'"></canvas><b>'+r.name+'</b><div class="spec">'+(r.floors?r.floors+' floors':r.secs+' seconds')+'</div></div>').join('')+'</div>')}
 if(k)tools.concat(relics).forEach((_,i)=>{let e=$('hammer'+i);if(!e)return;let c=e.getContext('2d');c.translate(98,131);c.rotate(.59);c.scale(.76,.76);let id=soundID(i);forged(c,id);let info=document.createElement('div');info.className='spec';info.textContent='LV '+tier(id)+' • '+(tier(id)===5?'MAX':(p.mastery[id]||0)+'/'+steps[tier(id)]+' hits');e.after(info);e.onclick=()=>{unlock();hitSound(id)}})
 panel.scrollTop=scroll
 }
@@ -397,5 +404,5 @@ for(let a of particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=1060*S*dt;a.t-=dt;ctx.sa
 ctx.textAlign='center';ctx.font='900 '+Math.round(23*S)+'px system-ui';ctx.lineWidth=5;ctx.strokeStyle='#311759';for(let a of labels){a.t-=dt;let y=Y-(140+(.78-a.t)*125)*S;ctx.fillStyle=a.color;ctx.strokeText(a.text,a.x,y);ctx.fillText(a.text,a.x,y)}labels=labels.filter(a=>a.t>0)
 if(red||flash||warning){ctx.save();ctx.strokeStyle=trap==='green'&&!flash?'#24eb81':'#ff204e';ctx.lineWidth=red?27:16;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=17;ctx.strokeRect(0,0,W,H);ctx.restore()}
 }
-</script><script src="evolve343.js"></script><script src="heroes357.js"></script><script src="vinyl347.js"></script><script src="forge351.js"></script><script src="duel352.js"></script><script>ready();requestAnimationFrame(draw);if(!p.nick)profile()
+</script><script src="evolve343.js"></script><script src="heroes357.js"></script><script src="vinyl347.js"></script><script src="forge360.js"></script><script src="duel352.js"></script><script>ready();requestAnimationFrame(draw);if(!p.nick)profile()
 </script></html>
