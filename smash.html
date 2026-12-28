@@ -121,7 +121,7 @@ function resolve(dt){
  else tone(1800,90,.14,.1,'triangle')
  if(tonHit){lose();if(mode==='end')return}
  else{
- heat=Math.min(99,heat+8);points+=perfect?200:100;p.best=Math.max(p.best,points);save();smile=time+.64
+ heat=Math.min(99,heat+8);if(perfect&&++p.perfects>=10)unlockGear(7);points+=perfect?200:100;p.best=Math.max(p.best,points);save();smile=time+.64
  rollRelic()
  pop(perfect?'PERFECT +200':'SAFE +100','#81ffce');tone(760,1400,.23,.12)}
  delay=.14;hud()
@@ -244,7 +244,7 @@ function sparks(ax,ay,rot){
  ctx.restore()
 }
 
-function smash(){impact();
+function smash(){impact();clang(relic?6+relics.findIndex(q=>q.name===relic.name):soundID(p.tool));
 pace=time-lastStrike<.27?pace+1:1;lastStrike=time;
 
 let id=p.tool,k=material(depth),force=id===3&&k===2?7:power[id]
@@ -252,9 +252,9 @@ let extra=carry;let count=extra||relic?.floors||1;carry=0;if(extra)force=7
 if(relic){activated=true;force=relic.force||7}
 delay=rage?.115:(relic?.pace||speed[id]);hitTime=Math.min(.22,delay);anim=hitTime
 if(!rage&&wound+force<durability(depth)){wound+=force;tone(380,69,.14,.13,'triangle');tone(150,53,.12,.15);hud();return}
-wound=0;fallen=.16;let total=0;thump()
+wound=0;fallen=.16;let total=0
 if(count>1&&!extra){pop('+'+count+' FLOORS!',relic.color);shake=.24;tone(180,24,.5,.32,'triangle');clearRelic()}
-for(let step=0;step<count;step++){depth++;combo++;
+for(let step=0;step<count;step++){depth++;combo++;grow();
 if(depth%25===0){earned+=20;p.money+=20;pop('VAULT +20','#ffdf68');tone(840,1820,.3)}
 let n=(10+Math.min(30,combo))*(rage?3:1);points+=n;total+=n;if(depth%4===0){earned++;p.money++}if(!rage)heat=Math.min(100,heat+3);if(heat>=100){rage=3.2;heat=0;tone(210,1400,.48,.21,'triangle');pop('OVERDRIVE!','#ffe355')}
 if(depth>(p.deep||0))p.recordPet=p.pet;p.deep=Math.max(p.deep||0,depth);p.best=Math.max(p.best,points);if(depth%30===0){earned+=5;p.money+=5;pop('ZONE '+(1+depth/30)+' • +5 COINS','#ffde6b');tone(420,1250,.45,.16)}if(depth===1000){carry=count-step-1;break}}
@@ -289,7 +289,7 @@ function guide(){
  }finally{[trap,beam,warning,span,depth,held,particles,labels,fx,relic,anim,flash,shake,fallen,wound]=keep;ctx.restore()}
  draw(prev,true);return html
 }
-function pause(){if(panel.open||mode==='end')return;let picsGuide=guide();show('<button style="position:sticky;top:0" class=yellow onclick="panel.close()">'+(mode==='play'?'Resume':'Got it')+'</button>'+(mode==='play'?'<button onclick="quit()">Exit to menu</button>':'')+'<h2>How to Play</h2><p>Hold to smash. Watch the colors!</p>'+picsGuide+'<p>Vaults pay 20 coins every 25 floors. Three hearts per run. Lost hearts never refill. Worlds change every 100 floors. Mythic Aurora breaks 25 floors. In Overdrive, keep smashing! Blue glass: 1 HP. Concrete: 4 HP. Striped armor: 7 HP. Pick your hammer in the Locker. Endless tower. Every 30 floors earns 5 bonus coins.</p><p>Dodge lasers for a random hammer. Guaranteed by the third eligible dodge. Timers start on your first hit and pause on red. Volt: 4s of speed. Comet: 4 floors. Inferno: 3s of armor smashing. Titan: 10 floors. Keep your three hearts as long as you can.</p><button class=yellow onclick="panel.close()">Got it</button>')}
+function pause(){if(panel.open||mode==='end')return;let picsGuide=guide();show('<button style="position:sticky;top:0" class=yellow onclick="panel.close()">'+(mode==='play'?'Resume':'Got it')+'</button>'+(mode==='play'?'<button onclick="quit()">Exit to menu</button>':'')+'<h2>How to Play</h2><p>Hold to smash. Watch the colors!</p>'+picsGuide+'<p>Vaults pay 20 coins every 25 floors. Three hearts per run. Lost hearts never refill. Weather changes every 40 floors. Worlds change every 100 floors. Each hero evolves at 50, 200, 500 and 1,000 total floors. Customize in Locker → Style. Mythic Aurora breaks 25 floors. In Overdrive, keep smashing! Blue glass: 1 HP. Concrete: 4 HP. Striped armor: 7 HP. Pick your hammer in the Locker. Endless tower. Every 30 floors earns 5 bonus coins.</p><p>Dodge lasers for a random hammer. Guaranteed by the third eligible dodge. Timers start on your first hit and pause on red. Volt: 4s of speed. Comet: 4 floors. Inferno: 3s of armor smashing. Titan: 10 floors. Keep your three hearts as long as you can.</p><button class=yellow onclick="panel.close()">Got it</button>')}
 $('pause').onclick=pause;document.onvisibilitychange=()=>{if(document.hidden&&mode==='play')pause()};panel.oncancel=e=>{if(mode==='end')e.preventDefault()}
 $('audio').onclick=()=>{unlock();p.mute=!p.mute;save();tone(420,910,.24)}
 function hammer(g,i){
@@ -345,11 +345,11 @@ if(mode!=='ready')return
 let scroll=panel.open&&tab===k?panel.scrollTop:0;tab=k
 let names=k?tools:pets,list=k?p.tools:p.pets,pr=k?prices:cost,sel=k?p.tool:p.pet
 let cards=names.map((n,i)=>{
-let owned=list.includes(i),on=sel===i,locked=!owned&&(pr[i]==null||p.money<pr[i])
-return '<button class="tile '+(on?'chosen':'')+'" '+(locked?'disabled':'')+' onclick="buy('+k+','+i+')">'+(k?'<canvas width="256" height="170" id="hammer'+i+'"></canvas>':(i>=18?(i===18?'👑':'⭐'):'')+'<img alt="" src="'+pics[i].src+'">')+'<b>'+n.split(' •')[0]+'</b>'+(k?'<div class="desc">'+['Balanced for every floor','Heavy • One-hit concrete','Light • Fastest on glass','Spiked • 7 vs armor','Swift • Light impact','Slow • Breaks armor'][i]+'</div><div class="spec">Power '+power[i]+' · '+Math.round(speed[i]*1000)+' ms</div>':'')+'<span>'+(on?'Equipped':owned?'Equip':pr[i]==null?'Daily chest':'● '+pr[i])+'</span></button>'}).join('')
-show('<div class="shelf"><div class="top">Locker <em>● '+p.money+'</em><button aria-label="Close" onclick="panel.close()">✕</button></div><nav><button onclick="locker(1)" class="'+(k?'yellow':'')+'">Hammers · 6</button><button onclick="locker(0)" class="'+(!k?'yellow':'')+'">Heroes · 20</button></nav></div><div class="tiles '+(k?'':'heroes')+'">'+cards+'</div>'+(k?'<p style="font-size:12px">Lower ms means faster hits. Coins unlock gear.</p>':''))
-if(k){panel.insertAdjacentHTML('beforeend','<small>IN-RUN TRANSFORMATIONS</small><div class="tiles">'+relics.map((r,i)=>'<div class="tile"><canvas width=256 height=170 id="hammer'+(i+6)+'"></canvas><b>'+r.name+'</b><div class="spec">'+(r.floors?r.floors+' floors':r.secs+' seconds')+'</div></div>').join('')+'</div>')}
-if(k)tools.concat(relics).forEach((_,i)=>{let c=$('hammer'+i).getContext('2d');c.translate(98,131);c.rotate(.59);c.scale(.76,.76);hammer(c,i)})
+if(k&&i>=6&&!list.includes(i))return '';let owned=list.includes(i),on=sel===i,locked=!owned&&(pr[i]==null||p.money<pr[i])
+return '<button class="tile '+(on?'chosen':'')+'" '+(locked?'disabled':'')+' onclick="buy('+k+','+i+')">'+(k?'<canvas width="256" height="170" id="hammer'+i+'"></canvas>':(i>=18?(i===18?'👑':'⭐'):'')+'<img alt="" src="'+pics[i].src+'">')+'<b>'+n.split(' •')[0]+'</b>'+(k?'<div class="desc">'+['Balanced for every floor','Heavy • One-hit concrete','Light • Fastest on glass','Spiked • 7 vs armor','Swift • Light impact','Slow • Breaks armor','Eclipse • Gravity','Tempest • Wind'][i]+'</div><div class="spec">Power '+power[i]+' · '+Math.round(speed[i]*1000)+' ms</div>':'<small>Lv '+stage(i)+'</small>')+'<span>'+(on?'Equipped':owned?'Equip':pr[i]==null?'Daily chest':'● '+pr[i])+'</span></button>'}).join('')
+show('<div class="shelf"><div class="top">Locker <em>● '+p.money+'</em><button aria-label="Close" onclick="panel.close()">✕</button></div><nav><button onclick="locker(1)" class="'+(k?'yellow':'')+'">Hammers</button><button onclick="locker(0)" class="'+(!k?'yellow':'')+'">Heroes</button><button onclick="styleMenu()">Style</button></nav></div><div class="tiles '+(k?'':'heroes')+'">'+cards+'</div>'+(k?'<p style="font-size:12px">Tap an unlocked hammer to hear it. Two hidden hammers reward depth and perfect releases.</p>':''))
+if(k){panel.insertAdjacentHTML('beforeend','<small>IN-RUN TRANSFORMATIONS</small><div class="tiles">'+relics.map((r,i)=>'<div class="tile"><canvas width=256 height=170 id="hammer'+(i+8)+'"></canvas><b>'+r.name+'</b><div class="spec">'+(r.floors?r.floors+' floors':r.secs+' seconds')+'</div></div>').join('')+'</div>')}
+if(k)tools.concat(relics).forEach((_,i)=>{let e=$('hammer'+i);if(!e)return;let c=e.getContext('2d');c.translate(98,131);c.rotate(.59);c.scale(.76,.76);if(i===6||i===7)secret(c,i);else hammer(c,soundID(i));e.onclick=()=>{unlock();clang(soundID(i))}})
 panel.scrollTop=scroll
 }
 function buy(k,i){let list=k?p.tools:p.pets,c=(k?prices:cost)[i];if(!list.includes(i)){if(c==null||p.money<c)return;p.money-=c;list.push(i)}p[k?'tool':'pet']=i;save();cue("HOLD TO SMASH",tools[p.tool].split(" •")[0]+" • Red: lift • Green: hold");locker()}
@@ -364,7 +364,7 @@ if(zone===2)for(let j=0;j<130;j++)ctx.fillRect(j*79%W,j*j*17%(H*.47),2,2)
 if(zone===1||zone===3)for(let j=-1;j<6;j++){let x=W*j/5,y=H*(.28+.11*(j%2));ctx.fillStyle=zone===1?'#44809e':'#671f41';ctx.beginPath();ctx.moveTo(x-110,H*.65);ctx.lineTo(x,y);ctx.lineTo(x+110,H*.65);ctx.fill();ctx.fillStyle=zone===1?'#efffff':'#ff7332';ctx.beginPath();ctx.moveTo(x-20,y+(H*.65-y)/5);ctx.lineTo(x,y);ctx.lineTo(x+20,y+(H*.65-y)/5);ctx.fill()}
 let seed=58+zone*25;function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
 for(let j=0;j<3;j++){let x=-2;while(x<W){let w=(22+rand()*49)*S,h=H*(.22+rand()*.29+.055*j),y=H-h,col=['#86627a','#433e5b','#12283e'][j];ctx.fillStyle=col;ctx.fillRect(x,y,w,h);ctx.fillRect(x+w*.2,y-12*S,w*.56,15*S);if(rand()>.4)ctx.fillRect(x+w*.4,y-43*S,1,44*S);ctx.fillStyle='#151d3566';ctx.fillRect(x,y,w*.24,h);for(let b=0;b<h-10;b+=11*S)for(let k=3;k<w-5;k+=7*S){ctx.fillStyle=rand()>.78?'#ffd78aaf':'#a5c9dc35';ctx.fillRect(x+k,y+b+5,4*S,5*S)}x+=w+rand()*6}}
-}}ctx.drawImage(back[key],0,0,W,H);
+}}ctx.drawImage(back[key],0,0,W,H);weather()
 ctx.save();ctx.translate(X+(Math.random()-.5)*(hit*8+shake*58),Y);ctx.scale(S,S)
 for(let i=0;i<Math.ceil(H/S/70)+1;i++){
 let y=i*72-drop,kind=material(depth+i),arm=kind===2;ctx.save();ctx.translate(0,y)
@@ -380,7 +380,7 @@ ctx.restore()}
 ctx.fillStyle=rage?'#ffd241':['#a5d8e3','#cec8bf','#6c7183'][material(depth)];ctx.beginPath();ctx.moveTo(-124,-drop);ctx.lineTo(-98,-33-drop);ctx.lineTo(98,-33-drop);ctx.lineTo(124,-drop);ctx.fill()
 oval(0,-6,107,15,'#37296a55')
 hazardArt()
-let im=pics[p.pet];ctx.save();ctx.translate(-14,-4-(1-hit)*Math.abs(Math.sin(time*4))*7);ctx.rotate(hit*(p.tool===1?.18:.09));ctx.scale(1+.09*hit,1-.13*hit);if(im.naturalWidth){ctx.drawImage(im,-106,-205,212,212);face();if(p.pet>=18){ctx.font='46px system-ui';ctx.textAlign='center';ctx.fillText(p.pet===18?'👑':'⭐',0,-145)}}ctx.restore()
+let im=pics[p.pet];ctx.save();ctx.translate(-14,-4-(1-hit)*Math.abs(Math.sin(time*4))*7);ctx.rotate(hit*(p.tool===1?.18:.09));ctx.scale(1+.09*hit,1-.13*hit);if(im.naturalWidth){costume(ctx,true);ctx.drawImage(im,-106,-205,212,212);face();costume(ctx,false)}ctx.restore()
 let arm=['#aa8aea','#ff924c','#ff833f','#54d3b8','#567594','#85cb78','#fa9e84','#efa441','#74c857','#9da9c5','#fe7476','#f49dbc','#ff9b43','#945b41','#e4ddf9','#b573e5','#f7aa44','#ff566e','#aa8aea','#ff833f'][p.pet]
 if(im.naturalWidth){
 let key='paw'+p.pet
@@ -388,7 +388,7 @@ if(!faceColors[key]){let c=document.createElement('canvas').getContext('2d');c.d
 arm=faceColors[key]}
 let lift=(1-hit)*Math.abs(Math.sin(time*4))*7,angle=hit*(p.tool===1?.18:.09),u=49*(1+.09*hit),v=-34*(1-.13*hit),sx=-14+u*Math.cos(angle)-v*Math.sin(angle),sy=-4-lift+u*Math.sin(angle)+v*Math.cos(angle),ax=sx+10+hit*3,ay=sy-4+hit*5,rot=.31+hit*1.39+Math.sin(time*4)*.05
 ctx.lineCap='round';ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ax,ay);ctx.strokeStyle=arm;ctx.lineWidth=20;ctx.stroke()
-ctx.save();ctx.translate(ax,ay);ctx.rotate(rot);if(anim>0&&strikeSkin)enchanted(strikeSkin);else if(relic)enchanted(relic);else hammer(ctx,p.tool)
+ctx.save();ctx.translate(ax,ay);ctx.rotate(rot);if(anim>0&&strikeSkin)enchanted(strikeSkin);else if(relic)enchanted(relic);else if(p.tool>=6)secret(ctx,p.tool);else hammer(ctx,p.tool)
 function fur(x,y,r){let g=ctx.createRadialGradient(x-4,y-6,1,x,y,r);g.addColorStop(0,'#ffffff44');g.addColorStop(.42,'#ffffff00');g.addColorStop(1,'#ffffff00');return g}
 
 ctx.scale(.78,.78);oval(0,1,17,15,arm);oval(0,1,17,15,fur(0,1,18))
@@ -398,5 +398,5 @@ for(let a of particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=1060*S*dt;a.t-=dt;ctx.sa
 ctx.textAlign='center';ctx.font='900 '+Math.round(23*S)+'px system-ui';ctx.lineWidth=5;ctx.strokeStyle='#311759';for(let a of labels){a.t-=dt;let y=Y-(140+(.78-a.t)*125)*S;ctx.fillStyle=a.color;ctx.strokeText(a.text,a.x,y);ctx.fillText(a.text,a.x,y)}labels=labels.filter(a=>a.t>0)
 if(red||flash||warning){ctx.save();ctx.strokeStyle=trap==='green'&&!flash?'#24eb81':'#ff204e';ctx.lineWidth=red?27:16;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=17;ctx.strokeRect(0,0,W,H);ctx.restore()}
 }
-ready();requestAnimationFrame(draw);if(!p.nick)profile()
+</script><script src="evolve343.js"></script><script>ready();requestAnimationFrame(draw);if(!p.nick)profile()
 </script></html>
