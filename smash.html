@@ -9,7 +9,7 @@ const $=id=>document.getElementById(id),canvas=$('c'),ctx=canvas.getContext('2d'
 const pets=['Panda','Bunny','Fox','Dragon','Penguin','Alien','Cat','Honey Bear','Frog','Koala','Mushroom','Axolotl','Tiger','Pirate Pup','Ghost','Octopus','Lion','Strawberry'],pics=[1,2,7,6,0,3,4,5,8,9,10,11,12,13,14,15,16,17].map(i=>{let im=new Image;im.src=assets[i+'.webp'];return im}),tools=['Steel • Balanced','Solar • Heavy','Prism • Light','Spike • Piercing'],metals=['#b7dbff','#ffcf36','#fb75ff','#ff6552'],cost=[0,20,45,80,0,30,15,35,10,25,45,50,55,65,60,75,95,40],prices=[0,25,65,45],power=[2,5,1,2],speed=[.235,.36,.15,.30]
 pets.push('King Panda','Star Fox');pics.push(pics[0],pics[2]);tools.push('Frost • Swift','Nova • Heavy');metals.push('#61ffe1','#e2aaff');power.push(2,7);speed.push(.19,.45)
 const worlds=['Sunset City','Polar Peaks','Moon Station','Lava Ridge']
-let twin=0,perfect=false
+let tonHit=false,beam=0,twin=0,perfect=false
 function chest(claim=false){
  if(mode!=='ready')return
  let d=new Date().toDateString(),pool=[[0,18],[0,19],[1,4],[1,5]].filter(([k,i])=>!(k?p.tools:p.pets).includes(i))
@@ -68,9 +68,9 @@ function enchanted(r){
  for(let k=0;k<6;k++){let a=time*3+k*TAU/6;oval(Math.sin(a)*57,Math.cos(a)*39,2,2,r.color)}
  ctx.restore()
 }
-function ready(){$('daily').hidden=$('ranks').hidden=false;$('daily').textContent=p.day===new Date().toDateString()?'Daily':'Daily ✦';clearRelic();dry=shake=0;wound=fallen=0;mode='ready';depth=0;hp=3;rage=warning=anim=flash=0;particles=[];labels=[];$('hud').innerHTML='<small>M O C H U</small><h1>SMASH!</h1><p>BEST '+p.best+' • FLOOR '+(p.deep||0)+'</p>';$('lives').textContent='♥♥♥';$('shop').hidden=false;$('pause').textContent='How to play';cue('HOLD TO SMASH',tools[p.tool].split(' •')[0]+' • Lift on red');save()}
+function ready(){beam=0;$('daily').hidden=$('ranks').hidden=false;$('daily').textContent=p.day===new Date().toDateString()?'Daily':'Daily ✦';clearRelic();dry=shake=0;wound=fallen=0;mode='ready';depth=0;hp=3;rage=warning=anim=flash=0;particles=[];labels=[];$('hud').innerHTML='<small>M O C H U</small><h1>SMASH!</h1><p>BEST '+p.best+' • FLOOR '+(p.deep||0)+'</p>';$('lives').textContent='♥♥♥';$('shop').hidden=false;$('pause').textContent='How to play';cue('HOLD TO SMASH',tools[p.tool].split(' •')[0]+' • Lift on amber');save()}
 function start(){$('daily').hidden=$('ranks').hidden=true;perfect=false;wound=fallen=0;mode='play';twin=0;depth=points=heat=combo=earned=rage=warning=delay=elapsed=0;next=7;hp=3;$('hud').innerHTML='<small id=floor></small><div id=score></div><div id=bar><div id=heat></div></div><small id=stat></small>';$('shop').hidden=true;$('pause').textContent='Pause';hud()}
-function hud(){$('lives').textContent='♥'.repeat(hp)+'♡'.repeat(3-hp);$('score').textContent=points.toLocaleString();$('floor').textContent=worlds[Math.floor(depth/100)%4]+' • FLOOR '+depth+' • '+Math.floor(elapsed)+'s';$('heat').style.width=(rage?rage/3.2*100:heat)+'%';$('stat').textContent=rage?'OVERDRIVE ×3':['GLASS','CONCRETE','ARMOR'][material(depth)]+' • '+(durability(depth)-wound)+' HP • '+combo+'×';if(warning)cue(twin?'RELEASE '+twin+'/2':'RELEASE!',releaseWindow(depth).toFixed(2)+'s • '+(twin===1?'Next laser in 2 floors':'Stay off until clear'),'#f32954');else if(rage)cue('SMASH EVERYTHING','Traps disabled • Triple points','#b32af4');else if(twin===1)cue(held?'SMASH!':'HOLD AGAIN','Second laser in '+(next-depth)+' floors');else cue(held?'SMASH!':'HOLD TO SMASH',held?'Lift on red':'Press anywhere on the tower')}
+function hud(){$('lives').textContent='♥'.repeat(hp)+'♡'.repeat(3-hp);$('score').textContent=points.toLocaleString();$('floor').textContent=worlds[Math.floor(depth/100)%4]+' • FLOOR '+depth+' • '+Math.floor(elapsed)+'s';$('heat').style.width=(rage?rage/3.2*100:heat)+'%';$('stat').textContent=rage?'OVERDRIVE ×3':['GLASS','CONCRETE','ARMOR'][material(depth)]+' • '+(durability(depth)-wound)+' HP • '+combo+'×';if(beam)cue(tonHit?"HIT!":"SAFE!", "Wait for clear","#d81e48");else if(warning)cue(twin?'RELEASE '+twin+'/2':'RELEASE!',releaseWindow(depth).toFixed(2)+'s • '+(twin===1?'Next laser in 2 floors':'Lift before red'),'#c66408');else if(rage)cue('SMASH EVERYTHING','Traps disabled • Triple points','#b32af4');else if(twin===1)cue(held?'SMASH!':'HOLD AGAIN','Second laser in '+(next-depth)+' floors');else cue(held?'SMASH!':'HOLD TO SMASH',held?'Lift on amber':'Press anywhere on the tower')}
 function down(){if(panel.open||mode==='end')return;unlock();if(mode==='ready')start();perfect=false;held=true;hud()}
 function up(real=false){if(real&&held&&warning>0&&warning<=.18)perfect=true;pace=0;pointer=null;held=false;if(mode==='play')hud()}
 canvas.onpointerdown=e=>{if(pointer!==null)return;pointer=e.pointerId;canvas.setPointerCapture(pointer);down()};canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{if(e.pointerId===pointer)up(e.type==='pointerup')}
@@ -102,7 +102,7 @@ if(mood==='wild'||mood==='happy'){oval(0,-76,10,6+stage,ink);oval(0,-73,6,2.7+st
 if(mood==='hurt')arc(0,-74,7,-7,ink,3)
 ctx.restore()
 }
-function releaseWindow(n){return .46+.89*Math.exp(-n/80)}
+function releaseWindow(n){return .30+.42*Math.exp(-n/75)}
 function smash(){
 pace=time-lastStrike<.27?pace+1:1;lastStrike=time;
 
@@ -127,14 +127,14 @@ else{
 if(twin===1)twin=2
 else if(twin===2)twin=0
 else if(depth>=50&&Math.random()<Math.min(.45,.22+depth/900)){twin=1;next=depth+2}
-perfect=false;warning=releaseWindow(depth);tone(480,270,.33,.18,'square');tone(580,270,.25,.12,'triangle',.32)}}
+perfect=false;warning=releaseWindow(depth);tone(480,270,.33,.18,'square');tone(580,270,.12,.12,'triangle',.14)}}
 hud()}
-function tick(dt){if(relic&&relic.secs&&activated&&!warning){ttl=Math.max(0,ttl-dt);if(!ttl)clearRelic();else banner()}elapsed+=dt;$('floor').textContent=worlds[Math.floor(depth/100)%4]+' • FLOOR '+depth+' • '+Math.floor(elapsed)+'s';delay-=dt;if(rage){rage=Math.max(0,rage-dt);$('heat').style.width=rage/3.2*100+'%';if(!rage)hud()}
-if(warning){if(warning<=.18&&held)cue('RELEASE NOW!', 'PERFECT • ×2','#ae45e1');warning=Math.max(0,warning-dt);if(!warning){if(held){hp--;heat=combo=0;flash=.36;tone(210,22,.55,.25,'sawtooth');pop('−1 HEART','#ff8188');if(!hp)return end(false)}else{heat=Math.min(99,heat+8);points+=perfect?200:100;p.best=Math.max(p.best,points);save();smile=time+.64;rollRelic();pop(perfect?'PERFECT +200':'DODGE +100','#81ffce');tone(760,1400,.23,.12)}delay=.14;hud()}return}
+function tick(dt){if(beam){beam=Math.max(0,beam-dt);if(!beam)hud();return}if(relic&&relic.secs&&activated&&!warning){ttl=Math.max(0,ttl-dt);if(!ttl)clearRelic();else banner()}elapsed+=dt;$('floor').textContent=worlds[Math.floor(depth/100)%4]+' • FLOOR '+depth+' • '+Math.floor(elapsed)+'s';delay-=dt;if(rage){rage=Math.max(0,rage-dt);$('heat').style.width=rage/3.2*100+'%';if(!rage)hud()}
+if(warning){if(warning<=.18&&held)cue('RELEASE NOW!', 'PERFECT • ×2','#ae45e1');warning=Math.max(0,warning-dt);if(!warning){beam=.16;tonHit=held;tone(1900,75,.15,.13,"sawtooth");if(held){hp--;$("lives").textContent="♥".repeat(hp)+"♡".repeat(3-hp);heat=combo=0;flash=.36;tone(210,22,.55,.25,'sawtooth');pop('−1 HEART','#ff8188');if(!hp)return end(false)}else{heat=Math.min(99,heat+8);points+=perfect?200:100;p.best=Math.max(p.best,points);save();smile=time+.64;rollRelic();pop(perfect?'PERFECT +200':'DODGE +100','#81ffce');tone(760,1400,.23,.12)}delay=.14;hud()}return}
 if(held&&delay<=0)smash()}
 function show(html){up();panel.innerHTML=html;if(!panel.open)panel.showModal()}
 function end(win){clearRelic();mode='end';p.best=Math.max(p.best,points);if(win){earned+=15;p.money+=15}save();tone(win?400:255,win?1600:54,.65,.21);show('<small>'+depth+' FLOORS • '+Math.ceil(elapsed)+' SEC</small><h2>'+(win?'Tower smashed!':'Tower wins!')+'</h2><h1>'+points+'</h1><p>Best '+p.best+' • Deepest '+p.deep+'<br>+'+earned+' coins</p><button class=yellow onclick="panel.close();ready();start()">Play again</button><button onclick="panel.close();ready()">Home</button>')}
-function pause(){if(panel.open||mode==='end')return;show('<h2>'+(mode==='play'?'Paused':'Mochu Smash')+'</h2><p>Hold to break floors. On red, release before the laser closes. Hold again when the red clears. From floor 50, double lasers can strike two floors apart. Release twice. Hearts become rarer after 100.</p><p>Lift in the final 0.18s for Perfect Release: 200 points instead of 100. Vaults pay 20 coins every 25 floors. Random hearts heal you. Worlds change every 100 floors. Mythic Aurora breaks 25 floors. In Overdrive, keep smashing! Blue glass: 1 HP. Concrete: 4 HP. Striped armor: 7 HP. Pick your hammer in the Locker. Endless tower. Every 30 floors earns 5 bonus coins.</p><p>Dodge lasers for a random hammer. Guaranteed by the third eligible dodge. Timers start on your first hit and pause on red. Volt: 4s of speed. Comet: 4 floors. Inferno: 3s of armor smashing. Titan: 10 floors. Keep your three hearts as long as you can.</p><button class=yellow onclick="panel.close()">Got it</button>')}
+function pause(){if(panel.open||mode==='end')return;show('<h2>'+(mode==='play'?'Paused':'Mochu Smash')+'</h2><p>Hold to break floors. Lift on amber. If still holding when the red laser fires, you instantly lose one heart. Wait for the beam to clear. From floor 50, double lasers can strike two floors apart. Release twice. Hearts become rarer after 100.</p><p>Lift in the final 0.18s for Perfect Release: 200 points instead of 100. Vaults pay 20 coins every 25 floors. Random hearts heal you. Worlds change every 100 floors. Mythic Aurora breaks 25 floors. In Overdrive, keep smashing! Blue glass: 1 HP. Concrete: 4 HP. Striped armor: 7 HP. Pick your hammer in the Locker. Endless tower. Every 30 floors earns 5 bonus coins.</p><p>Dodge lasers for a random hammer. Guaranteed by the third eligible dodge. Timers start on your first hit and pause on red. Volt: 4s of speed. Comet: 4 floors. Inferno: 3s of armor smashing. Titan: 10 floors. Keep your three hearts as long as you can.</p><button class=yellow onclick="panel.close()">Got it</button>')}
 $('pause').onclick=pause;document.onvisibilitychange=()=>{if(document.hidden&&mode==='play')pause()};panel.oncancel=e=>{if(mode==='end')e.preventDefault()}
 $('audio').onclick=()=>{unlock();p.mute=!p.mute;save();tone(420,910,.24)}
 function hammer(ctx,id){ctx.save();function rect(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}let mag=[1,1.26,.73,1.04,.85,1.32][id],len=[99,104,94,103,94,106][id]
@@ -155,11 +155,11 @@ show('<div class="shelf"><div class="top">Locker <em>● '+p.money+'</em><button
 if(k)tools.forEach((_,i)=>{let c=$('hammer'+i).getContext('2d');c.translate(93,129);c.rotate(.64);c.scale(.86,.86);hammer(c,i)})
 panel.scrollTop=scroll
 }
-function buy(k,i){let list=k?p.tools:p.pets,c=(k?prices:cost)[i];if(!list.includes(i)){if(c==null||p.money<c)return;p.money-=c;list.push(i)}p[k?'tool':'pet']=i;save();cue("HOLD TO SMASH",tools[p.tool].split(" •")[0]+" • Lift on red");locker()}
+function buy(k,i){let list=k?p.tools:p.pets,c=(k?prices:cost)[i];if(!list.includes(i)){if(c==null||p.money<c)return;p.money-=c;list.push(i)}p[k?'tool':'pet']=i;save();cue("HOLD TO SMASH",tools[p.tool].split(" •")[0]+" • Lift on amber");locker()}
 $('shop').onclick=$('bank').onclick=()=>locker(1)
 function rect(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function oval(x,y,w,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,TAU);ctx.fill()}
-function draw(t){requestAnimationFrame(draw);let dt=Math.min(.15,(t-prev)/1000);prev=t;if(panel.open)return;time+=dt;if(mode==='play')tick(dt);anim=Math.max(0,anim-dt);flash=Math.max(0,flash-dt);fallen=Math.max(0,fallen-dt);shake=Math.max(0,shake-dt);let hit=anim/hitTime,drop=fallen*fallen*2400,red=warning>0
+function draw(t){requestAnimationFrame(draw);let dt=Math.min(.15,(t-prev)/1000);prev=t;if(panel.open)return;time+=dt;if(mode==='play')tick(dt);anim=Math.max(0,anim-dt);flash=Math.max(0,flash-dt);fallen=Math.max(0,fallen-dt);shake=Math.max(0,shake-dt);let hit=anim/hitTime,drop=fallen*fallen*2400,red=beam>0
 let zone=Math.floor(depth/100)%4,key=zone+(red?'red':rage?'gold':'base');if(!back[key]){let layer=document.createElement('canvas');layer.width=W;layer.height=H;back[key]=layer;paint(layer.getContext('2d'));function paint(ctx){
 let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,rage?'#33135c':['#162f59','#103448','#160f42','#49234a'][zone]);g.addColorStop(.44,red?'#c53046':['#db8c76','#3abbab','#7056bf','#fd8265'][zone]);g.addColorStop(.59,['#ffce8a','#89f6ed','#fc98ce','#ffe58d'][zone]);g.addColorStop(1,'#061328');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)
 ctx.fillStyle=['#ffe9b9','#ddffff','#d6caff','#ff6035'][zone];ctx.beginPath();ctx.arc(X+110*S,Y-126*S,46*S,0,TAU);ctx.fill()
@@ -182,19 +182,24 @@ if(!i&&wound){ctx.strokeStyle='#f0fbff';ctx.lineWidth=1.5;for(let j=0;j<Math.min
 ctx.restore()}
 ctx.fillStyle=red?'#ff2150':rage?'#ffd241':['#a5d8e3','#cec8bf','#6c7183'][material(depth)];ctx.beginPath();ctx.moveTo(-124,-drop);ctx.lineTo(-98,-33-drop);ctx.lineTo(98,-33-drop);ctx.lineTo(124,-drop);ctx.fill()
 oval(0,-6,107,15,'#37296a55')
-if(red){let v=Math.min(1,warning/releaseWindow(depth));for(let j of [-1,1]){let x=j*(18+v*143);rect(x-6,-190,12,190,5,'#ff234b');rect(x-2,-190,4,190,2,'white')}rect(-100,22,200*v,9,5,'#ff3757')}
+if(warning){let v=warning/releaseWindow(depth);rect(-105,18,210,16,6,'#391c35');rect(-101,22,202*v,8,4,'#ffbd29');for(let j of [-1,1]){ctx.fillStyle='#ffbd29';ctx.beginPath();ctx.moveTo(j*112,-85);ctx.lineTo(j*137,-100);ctx.lineTo(j*137,-70);ctx.fill()}}
 let im=pics[p.pet];ctx.save();ctx.translate(-14,-4-(1-hit)*Math.abs(Math.sin(time*4))*7);ctx.rotate(hit*(p.tool===1?.18:.09));ctx.scale(1+.09*hit,1-.13*hit);if(im.naturalWidth){ctx.drawImage(im,-106,-205,212,212);face();if(p.pet>=18){ctx.font='46px system-ui';ctx.textAlign='center';ctx.fillText(p.pet===18?'👑':'⭐',0,-145)}}ctx.restore()
 let arm=['#aa8aea','#ff924c','#ff833f','#54d3b8','#567594','#85cb78','#fa9e84','#efa441','#74c857','#9da9c5','#fe7476','#f49dbc','#ff9b43','#945b41','#e4ddf9','#b573e5','#f7aa44','#ff566e','#aa8aea','#ff833f'][p.pet]
+if(im.naturalWidth){
+let key='paw'+p.pet
+if(!faceColors[key]){let c=document.createElement('canvas').getContext('2d');c.drawImage(im,0,0,150,150);let px=c.getImageData(37,113,5,5).data,colors=[];for(let i=0;i<px.length;i+=4)if(px[i+3]>240)colors.push(Array.from(px.slice(i,i+3)));colors.sort((a,b)=>a[1]-b[1]);faceColors[key]=colors.length?'rgb('+colors[colors.length>>1].join(',')+')':arm}
+arm=faceColors[key]}
 let lift=(1-hit)*Math.abs(Math.sin(time*4))*7,ax=49+hit*9,ay=-44-lift+hit*3,rot=.29+hit*1.46+Math.sin(time*4)*.07
 ctx.lineCap='round';ctx.strokeStyle='#38213980';ctx.lineWidth=32;ctx.beginPath();ctx.moveTo(31,-55-lift);ctx.lineTo(ax,ay+2);ctx.stroke();ctx.strokeStyle=arm;ctx.lineWidth=29;ctx.stroke()
 ctx.save();ctx.translate(ax,ay);ctx.rotate(rot);if(anim>0&&strikeSkin)enchanted(strikeSkin);else if(relic)enchanted(relic);else hammer(ctx,p.tool)
-let glove=ctx.createLinearGradient(-14,-14,12,15);glove.addColorStop(0,'#fffef5');glove.addColorStop(.52,'#ebebff');glove.addColorStop(1,'#a694d4')
+let glove=arm
 rect(-17,-13,33,31,12,'#332142');rect(-15,-12,29,27,10,glove)
-for(let k=-1;k<=1;k++){rect(-4,k*7-4,19,9,4,'#9985bb');rect(-4,k*7-4,18,7,4,glove)}
-ctx.rotate(-.38);oval(-8,-6,9,6,'#b4a7d5');oval(-8,-8,9,6,'#fffdf4');ctx.restore();ctx.restore()
+for(let k=-1;k<=1;k++){rect(-4,k*7-4,19,9,4,'#29132c99');rect(-4,k*7-4,18,7,4,glove)}
+ctx.rotate(-.38);oval(-8,-6,9,6,'#29132c99');oval(-8,-8,9,6,arm);ctx.restore();ctx.restore()
+if(red){ctx.save();ctx.shadowColor='#f12';ctx.shadowBlur=22;rect(0,Y-90*S,W,18*S,1,'#ff1034');rect(0,Y-84*S,W,6*S,1,'#fff');ctx.restore()}
 for(let a of particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=1060*S*dt;a.t-=dt;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.t*8);rect(0,0,a.w*S,a.w*.72*S,2,a.c);ctx.restore()}particles=particles.filter(a=>a.t>0)
 ctx.textAlign='center';ctx.font='900 '+Math.round(23*S)+'px system-ui';ctx.lineWidth=5;ctx.strokeStyle='#311759';for(let a of labels){a.t-=dt;let y=Y-(140+(.78-a.t)*125)*S;ctx.fillStyle=a.color;ctx.strokeText(a.text,a.x,y);ctx.fillText(a.text,a.x,y)}labels=labels.filter(a=>a.t>0)
-if(red||flash){ctx.strokeStyle='#ff204e';ctx.lineWidth=16;ctx.strokeRect(0,0,W,H)}
+if(red||flash||warning){ctx.strokeStyle=warning?"#ffb42b":"#ff204e";ctx.lineWidth=16;ctx.strokeRect(0,0,W,H)}
 }
 ready();requestAnimationFrame(draw)
 </script></html>
