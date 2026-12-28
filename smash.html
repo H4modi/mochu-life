@@ -1,7 +1,21 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Mochu Smash</title>
 <style>
 *{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}body{margin:0;background:#211743;color:#fff;font:900 15px system-ui;overflow:hidden;text-align:center}canvas{display:block;width:100%;height:100dvh}header,#hud,#cue,footer{position:fixed;left:50%;transform:translateX(-50%);width:min(94%,480px);pointer-events:none}header,footer{display:flex;align-items:center;justify-content:space-between}header{top:max(14px,env(safe-area-inset-top))}button,.pill{pointer-events:auto;font:inherit;color:white;background:#251b51da;border:1px solid #ffffff48;box-shadow:0 4px #11094255;border-radius:18px;padding:11px 15px;cursor:pointer}button:active{scale:.96}#bank{color:#ffdd6b}#hud{top:11%;text-shadow:0 3px #352063}h1{margin:0;letter-spacing:-2px;font-size:clamp(32px,6vh,64px);font-style:italic;line-height:1;color:#ffdf55;text-shadow:0 5px #e16a3b,0 9px #241955;-webkit-text-stroke:1px #2e1b49}small{display:block;font-weight:800;letter-spacing:2px;font-size:11px}#score{font-size:40px;line-height:1.2}#bar{width:58%;margin:9px auto;background:#241b4e;border:2px solid #fff7;border-radius:12px;overflow:hidden}#heat{height:9px;background:linear-gradient(90deg,#ff599e,#ffe84f);width:0}#cue{bottom:16%;font-size:19px;letter-spacing:.6px}#cue strong{display:inline-block;padding:14px 24px;background:#ffda4f;color:#291c58;border-radius:32px;box-shadow:0 5px #e88536,0 8px #21174a77}#cue small{margin-top:13px;text-shadow:0 2px #1c123b;letter-spacing:.6px;background:#27184ecc;padding:5px;border-radius:10px}footer{bottom:max(20px,env(safe-area-inset-bottom));justify-content:center;gap:12px}dialog,dialog *{touch-action:pan-y}dialog{max-height:90dvh;overflow:auto;color:white;background:#241b4e;border:2px solid #ab9cff;width:min(92%,390px);border-radius:26px;padding:20px}dialog::backdrop{background:#191239aa}dialog button{margin:5px;background:#523f91}dialog h2{margin:6px}dialog img{width:44px;display:block;margin:auto}dialog .yellow{background:#ffda58;color:#201940}#lives{color:#ff89aa;letter-spacing:2px}@media(max-height:520px){#hud{top:2%}#bar{width:32%}#cue{bottom:17%;font-size:14px}#cue strong{padding:6px 20px}footer{bottom:5px}button,.pill{padding:7px}#cue small{margin-top:7px}dialog{touch-action:pan-y}}
-#panel:has(.tiles){padding:0 12px 12px;max-height:88dvh;overscroll-behavior:contain}.shelf{position:sticky;top:0;background:#241b4e;z-index:3;padding:8px 0}.top,nav{display:flex;align-items:center;gap:6px}.top{font-size:22px;padding-left:8px}.top em{margin-left:auto;font-size:14px;color:#ffda58}.top button,nav button{padding:9px 12px;font-size:13px;margin:3px}nav button{flex:1}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.heroes{grid-template-columns:repeat(3,minmax(0,1fr))}button.tile{margin:0;padding:7px 3px;border-radius:17px;background:linear-gradient(150deg,#4c417f,#352869);border:2px solid #7864ac66;box-shadow:none;color:white;opacity:1;-webkit-text-fill-color:currentColor}.tile.chosen{border-color:#56efcb}.tile canvas{width:100%;height:auto}.tile span,.tile b{display:block}.tile img{width:100%;max-width:86px}.tile b{font-size:14px}.tile span{font-size:12px;background:#251d4c;color:#ffcf69;border-radius:15px;margin:6px auto 0;padding:5px;width:90%}.tile.chosen span{color:#77ffdc}.tile:disabled span{color:#d4c8e7}.desc,.spec{font-size:11px;font-weight:600;margin:4px 0}.spec{color:#acf2ff}.heroes b{font-size:12px}#relic{position:fixed;top:27%;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;pointer-events:none;border:1px solid currentColor;border-radius:16px;padding:7px 13px;background:#1c103bf5;z-index:3}@media(max-height:600px){#relic{top:31%;font-size:11px}}footer{gap:5px}footer button{font-size:13px;padding:11px 8px}dialog a{color:#81ffce}#board{white-space:pre-line;line-height:2}</style>
+#panel:has(.tiles){padding:0 12px 12px;max-height:88dvh;overscroll-behavior:contain}.shelf{position:sticky;top:0;background:#241b4e;z-index:3;padding:8px 0}.top,nav{display:flex;align-items:center;gap:6px}.top{font-size:22px;padding-left:8px}.top em{margin-left:auto;font-size:14px;color:#ffda58}.top button,nav button{padding:9px 12px;font-size:13px;margin:3px}nav button{flex:1}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.heroes{grid-template-columns:repeat(3,minmax(0,1fr))}button.tile{margin:0;padding:7px 3px;border-radius:17px;background:linear-gradient(150deg,#4c417f,#352869);border:2px solid #7864ac66;box-shadow:none;color:white;opacity:1;-webkit-text-fill-color:currentColor}.tile.chosen{border-color:#56efcb}.tile canvas{width:100%;height:auto}.tile span,.tile b{display:block}.tile img{width:100%;max-width:86px}.tile b{font-size:14px}.tile span{font-size:12px;background:#251d4c;color:#ffcf69;border-radius:15px;margin:6px auto 0;padding:5px;width:90%}.tile.chosen span{color:#77ffdc}.tile:disabled span{color:#d4c8e7}.desc,.spec{font-size:11px;font-weight:600;margin:4px 0}.spec{color:#acf2ff}.heroes b{font-size:12px}#relic{position:fixed;top:27%;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;pointer-events:none;border:1px solid currentColor;border-radius:16px;padding:7px 13px;background:#1c103bf5;z-index:3}@media(max-height:600px){#relic{top:31%;font-size:11px}}footer{gap:5px}footer button{font-size:13px;padding:11px 8px}dialog a{color:#81ffce}#board{white-space:pre-line;line-height:2}</style><style>
+body,button,input{font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+button,.pill,dialog button,#cue strong{background:linear-gradient(#fff,#e5dcff);color:#392662;border:2px solid #fff;box-shadow:inset 0 -4px #ccbdf2,0 5px #6e549b,0 8px 12px #24174555;border-radius:22px}
+#bank,dialog .yellow,#cue strong{color:#63340c;background:linear-gradient(#fff8ab,#ffcb49);box-shadow:inset 0 -4px #ffb333,0 5px #ca682c,0 9px 12px #27114055}
+#lives{color:#ef4473}dialog{background:linear-gradient(145deg,#6849a4,#32225f);border:4px solid #e8daff;border-radius:32px;box-shadow:inset 0 5px #ffffff33,0 9px #271546}
+#hud p,#profile{margin:9px auto;font-size:12px;padding:6px 14px;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hud p{margin-top:14px;padding:0}#profile{margin:0;background:linear-gradient(#c6fff8,#68e7d1);box-shadow:inset 0 -3px #57c5b9,0 4px #2b8589}
+footer{gap:6px}footer button{font-size:clamp(10px,3.3vw,14px);padding:12px 7px}
+#nick{user-select:text;-webkit-user-select:text;width:96%;padding:14px;border-radius:18px;border:3px solid #cfbbff;font-size:17px;color:#31224e;text-align:center;margin:12px 0}
+.rank{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:18px;background:#28195399;margin:6px 0;text-align:left;line-height:1.25}
+.rank img{margin:0;width:46px}.rank span{overflow-wrap:anywhere;flex:1}.rank b{color:#ffda69;font-size:13px}
+#panel:has(#nick) img{width:96px}#panel:has(#nick){margin:auto;max-height:75dvh}
+@media(max-height:650px){#hud p{margin:9px auto 3px}#profile{padding:3px 10px}}
+</style>
+
 <script>window.art=""</script><script src="art0.js"></script><script src="art1.js"></script><script src="art2.js"></script><script src="art3.js"></script><script src="art4.js"></script><script src="art5.js"></script><script src="art6.js"></script><script src="art7.js"></script><script src="art8.js"></script><script src="art9.js"></script><script src="art10.js"></script><script src="art11.js"></script><script src="art12.js"></script><script src="art13.js"></script><script>window.assets=JSON.parse("["+art.split("Object.assign(window.assets,").join("").split(");").join(",").slice(0,-1)+"]").reduce((a,b)=>Object.assign(a,b),{});</script>
 <div id=relic hidden></div><canvas id=c></canvas><header><button id=audio>Sound on</button><span class=pill id=lives>♥♥♥</span><button id=bank></button></header><div id=hud></div><div id=cue></div><footer id=foot><button id=shop>Locker</button><button id=daily onclick="chest()">Daily</button><button id=ranks onclick="ranksView()">Ranks</button><button id=pause>How to play</button></footer><dialog id=panel></dialog>
 <script>
@@ -21,17 +35,30 @@ function chest(claim=false){
  }
  show('<small>DAILY CHEST</small><h2>🎁 '+(p.day===d?p.gift:'Mystery prize')+'</h2>'+(p.day===d?'<p>Claimed! Come back tomorrow.</p><button onclick="locker(1)">Locker</button>':'<p>'+(pool.length?'An exclusive hero or hammer':'50 coins')+'</p><button class=yellow onclick="chest(true)">Open chest</button>')+'<button onclick="panel.close()">Close</button>')
 }
+function profile(){
+ if(mode!=='ready')return
+ show('<small>MOCHU SMASH</small><img src="'+pics[p.pet].src+'"><h2>Player name</h2><form id=entry><input id=nick dir=auto maxlength=18 placeholder="Your nickname" autocomplete=off aria-label="Nickname"><small>Saved on this device</small><br><button class=yellow>Save & play</button><button type=button onclick="panel.close()">Skip</button></form>')
+ $('nick').value=p.nick||''
+ $('entry').onsubmit=e=>{e.preventDefault();let n=$('nick').value.trim().replace(/[|\x00-\x1f]/g,'');if(!n)return $('nick').focus();p.nick=n;panel.close();ready()}
+}
+function quit(){save();panel.close();ready()}
+function row(el,pos,name,id,n){
+ let div=document.createElement('div');div.className='rank'
+ div.innerHTML='<small></small><img><span dir=auto></span><b>Floor '+n+'</b>'
+ div.children[0].textContent=pos;div.children[1].src=pics[id]?.src||pics[0].src;div.children[1].alt=pets[id]||pets[0];div.children[2].textContent=name;el.append(div)
+}
 function ranksView(){
- let title='Mochu Smash | Floor '+(p.deep||0)
- show('<small>GLOBAL • SELF-REPORTED</small><h2>Deepest floors</h2><div id=board>Loading…</div><p>Your best: '+(p.deep||0)+'</p>'+(p.deep?'<a target="_blank" rel="noopener" href="https://github.com/H4modi/mochu-life/issues/new?title='+encodeURIComponent(title)+'&body=My%20best%20floor">Share via GitHub ↗</a><p>Submitting a public issue shows your GitHub username and score. Keep it open to stay listed.</p>':'')+'<button onclick="panel.close()">Close</button>')
- let el=$('board'),scores=new Map()
+ let title='Mochu Smash | Floor '+(p.deep||0)+' | '+(p.recordPet??p.pet)+' | '+(p.nick||'Guest')
+ show('<small>GLOBAL • SELF-REPORTED</small><h2>Deepest floors</h2><div id=mine></div><div id=board>Loading…</div><p>Your best: '+(p.deep||0)+'</p>'+(p.deep?'<a target="_blank" rel="noopener" href="https://github.com/H4modi/mochu-life/issues/new?title='+encodeURIComponent(title)+'&body=My%20best%20floor">Share via GitHub ↗</a><p>Submitting a public issue shows your GitHub username, nickname, hero and floor. Keep it open to stay listed.</p>':'')+'<button onclick="panel.close()">Close</button>')
+ row($('mine'),'YOU',p.nick||'Guest',p.recordPet??p.pet,p.deep||0);let el=$('board'),scores=new Map()
  ;(async()=>{try{for(let page=1;;page++){
  let res=await fetch('https://api.github.com/repos/H4modi/mochu-life/issues?state=open&per_page=100&page='+page,{signal:AbortSignal.timeout(9000)})
  if(!res.ok)throw Error()
  let rows=await res.json()
- for(let q of rows){let m=/^Mochu Smash [|] Floor ([1-9][0-9]{0,8})$/.exec(q.title);if(m&&!q.pull_request&&q.user)scores.set(q.user.login,Math.max(scores.get(q.user.login)||0,+m[1]))}
+ for(let q of rows){let m=/^Mochu Smash [|] Floor ([1-9][0-9]{0,8})(?: [|] (1?[0-9]) [|] ([^|]{1,18}))?$/.exec(q.title);if(m&&!q.pull_request&&q.user&&(!scores.has(q.user.login)||scores.get(q.user.login).n<+m[1]))scores.set(q.user.login,{name:m[3]||q.user.login,id:+m[2]||0,n:+m[1]})}
  if(rows.length<100)break}
- el.textContent=[...scores].sort((a,b)=>b[1]-a[1]).slice(0,20).map(([name,n],i)=>(i+1)+'. '+name+' · '+n).join('\n')||'No scores yet.'
+ el.textContent=scores.size?'':'No public scores yet.'
+ ;[...scores.values()].sort((a,b)=>b.n-a.n).slice(0,20).forEach((q,i)=>row(el,i+1,q.name,q.id,q.n))
  }catch{el.textContent='Rankings unavailable. Try again later.'}})()
 }
 let wound=0,fallen=0
@@ -127,7 +154,7 @@ function hazardArt(){
  }}
  ctx.restore()
 }
-function ready(){resetRun();fx=strikeSkin=null;beam=0;$('daily').hidden=$('ranks').hidden=false;$('daily').textContent=p.day===new Date().toDateString()?'Daily':'Daily ✦';clearRelic();dry=shake=0;wound=fallen=0;mode='ready';depth=0;hp=3;rage=warning=anim=flash=0;particles=[];labels=[];$('hud').innerHTML='<small>M O C H U</small><h1>SMASH!</h1><p>BEST '+p.best+' • FLOOR '+(p.deep||0)+'</p>';$('lives').textContent='♥♥♥';$('shop').hidden=false;$('pause').textContent='How to play';cue('HOLD TO SMASH',tools[p.tool].split(' •')[0]+' • Red: lift • Green: hold');save()}
+function ready(){resetRun();fx=strikeSkin=null;beam=0;$('daily').hidden=$('ranks').hidden=false;$('daily').textContent=p.day===new Date().toDateString()?'Daily':'Daily ✦';clearRelic();dry=shake=0;wound=fallen=0;mode='ready';depth=0;hp=3;rage=warning=anim=flash=0;particles=[];labels=[];$('hud').innerHTML='<small>M O C H U</small><h1>SMASH!</h1><p>BEST '+p.best+' • FLOOR '+(p.deep||0)+'</p><button id=profile onclick="profile()"></button>';$('profile').textContent=(p.nick||'Guest')+' · Edit name';$('lives').textContent='♥♥♥';$('shop').hidden=false;$('pause').textContent='How to play';cue('HOLD TO SMASH',tools[p.tool].split(' •')[0]+' • Red: lift • Green: hold');save()}
 function start(){resetRun();$('daily').hidden=$('ranks').hidden=true;perfect=false;wound=fallen=0;mode='play';twin=0;depth=points=heat=combo=earned=rage=warning=delay=elapsed=0;next=7;hp=3;$('hud').innerHTML='<small id=floor></small><div id=score></div><div id=bar><div id=heat></div></div><small id=stat></small>';$('shop').hidden=true;$('pause').textContent='Pause';hud()}
 function hud(){$('lives').textContent='♥'.repeat(hp)+'♡'.repeat(3-hp);$('score').textContent=points.toLocaleString();$('floor').textContent=worlds[Math.floor(depth/100)%4]+' • FLOOR '+depth+' • '+Math.floor(elapsed)+'s';$('heat').style.width=(rage?rage/3.2*100:heat)+'%';$('stat').textContent=rage?'OVERDRIVE ×3':['GLASS','CONCRETE','ARMOR'][material(depth)]+' • '+(durability(depth)-wound)+' HP • '+combo+'×';if(beam)cue(tonHit?'HIT!':'SAFE!',trap==='green'?'Keep holding':'Wait for clear',tonHit?'#d81e48':'#078966')
 else if(warning){
@@ -138,7 +165,7 @@ else cue('RELEASE!',warning<=.18?'PERFECT • ×2':'Red • Lift now','#dc1837')
 function down(){if(panel.open||mode==='end')return;unlock();if(mode==='ready')start();perfect=false;held=true;hud()}
 function up(real=false){if(real&&held&&warning&&trap==='green'){miss=true;resolve(warning)};if(real&&held&&trap==='red'&&warning>0&&warning<=.18)perfect=true;pace=0;pointer=null;held=false;if(mode==='play')hud()}
 canvas.onpointerdown=e=>{if(pointer!==null)return;pointer=e.pointerId;canvas.setPointerCapture(pointer);down()};canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{if(e.pointerId===pointer)up(e.type==='pointerup')}
-onkeydown=e=>{if(e.code==='Space'&&!e.repeat&&!panel.open){e.preventDefault();down()}};onkeyup=e=>{if(e.code==='Space')up(true)}
+onkeydown=e=>{if(e.code==='Space'&&!e.repeat&&!panel.open){e.preventDefault();down()}};onkeyup=e=>{if(e.code==='Space'&&!panel.open)up(true)}
 function pop(text,color){labels.push({text,color,t:.78,x:X+(Math.random()-.5)*120*S})}
 let lastStrike=-10,pace=0,smile=0,faceColors={}
 function face(){
@@ -230,7 +257,7 @@ if(count>1&&!extra){pop('+'+count+' FLOORS!',relic.color);shake=.24;tone(180,24,
 for(let step=0;step<count;step++){depth++;combo++;
 if(depth%25===0){earned+=20;p.money+=20;pop('VAULT +20','#ffdf68');tone(840,1820,.3)}
 let n=(10+Math.min(30,combo))*(rage?3:1);points+=n;total+=n;if(depth%4===0){earned++;p.money++}if(!rage)heat=Math.min(100,heat+3);if(heat>=100){rage=3.2;heat=0;tone(210,1400,.48,.21,'triangle');pop('OVERDRIVE!','#ffe355')}
-p.deep=Math.max(p.deep||0,depth);p.best=Math.max(p.best,points);if(depth%30===0){earned+=5;p.money+=5;pop('ZONE '+(1+depth/30)+' • +5 COINS','#ffde6b');tone(420,1250,.45,.16)}if(depth===1000){carry=count-step-1;break}}
+if(depth>(p.deep||0))p.recordPet=p.pet;p.deep=Math.max(p.deep||0,depth);p.best=Math.max(p.best,points);if(depth%30===0){earned+=5;p.money+=5;pop('ZONE '+(1+depth/30)+' • +5 COINS','#ffde6b');tone(420,1250,.45,.16)}if(depth===1000){carry=count-step-1;break}}
 for(let i=0;i<(count>1?60:23);i++)particles.push({x:X+(Math.random()-.5)*200*S,y:Y,vx:(Math.random()-.5)*730*S,vy:-(80+Math.random()*440)*S,t:.65+Math.random()*.28,c:['#ffcf55','#97edff','#ec7cff','#fff'][i%4],w:3+Math.random()*10})
 if(count===1&&combo%5===0)pop(combo+'× COMBO','#fff');else if(count===1)pop('+'+total,'#ffdf50')
 save()
@@ -262,7 +289,7 @@ function guide(){
  }finally{[trap,beam,warning,span,depth,held,particles,labels,fx,relic,anim,flash,shake,fallen,wound]=keep;ctx.restore()}
  draw(prev,true);return html
 }
-function pause(){if(panel.open||mode==='end')return;let picsGuide=guide();show('<button style="position:sticky;top:0" class=yellow onclick="panel.close()">'+(mode==='play'?'Resume':'Got it')+'</button><h2>How to Play</h2><p>Hold to smash. Watch the colors!</p>'+picsGuide+'<p>Vaults pay 20 coins every 25 floors. Three hearts per run. Lost hearts never refill. Worlds change every 100 floors. Mythic Aurora breaks 25 floors. In Overdrive, keep smashing! Blue glass: 1 HP. Concrete: 4 HP. Striped armor: 7 HP. Pick your hammer in the Locker. Endless tower. Every 30 floors earns 5 bonus coins.</p><p>Dodge lasers for a random hammer. Guaranteed by the third eligible dodge. Timers start on your first hit and pause on red. Volt: 4s of speed. Comet: 4 floors. Inferno: 3s of armor smashing. Titan: 10 floors. Keep your three hearts as long as you can.</p><button class=yellow onclick="panel.close()">Got it</button>')}
+function pause(){if(panel.open||mode==='end')return;let picsGuide=guide();show('<button style="position:sticky;top:0" class=yellow onclick="panel.close()">'+(mode==='play'?'Resume':'Got it')+'</button>'+(mode==='play'?'<button onclick="quit()">Exit to menu</button>':'')+'<h2>How to Play</h2><p>Hold to smash. Watch the colors!</p>'+picsGuide+'<p>Vaults pay 20 coins every 25 floors. Three hearts per run. Lost hearts never refill. Worlds change every 100 floors. Mythic Aurora breaks 25 floors. In Overdrive, keep smashing! Blue glass: 1 HP. Concrete: 4 HP. Striped armor: 7 HP. Pick your hammer in the Locker. Endless tower. Every 30 floors earns 5 bonus coins.</p><p>Dodge lasers for a random hammer. Guaranteed by the third eligible dodge. Timers start on your first hit and pause on red. Volt: 4s of speed. Comet: 4 floors. Inferno: 3s of armor smashing. Titan: 10 floors. Keep your three hearts as long as you can.</p><button class=yellow onclick="panel.close()">Got it</button>')}
 $('pause').onclick=pause;document.onvisibilitychange=()=>{if(document.hidden&&mode==='play')pause()};panel.oncancel=e=>{if(mode==='end')e.preventDefault()}
 $('audio').onclick=()=>{unlock();p.mute=!p.mute;save();tone(420,910,.24)}
 function hammer(g,i){
@@ -359,17 +386,17 @@ if(im.naturalWidth){
 let key='paw'+p.pet
 if(!faceColors[key]){let c=document.createElement('canvas').getContext('2d');c.drawImage(im,0,0,150,150);let px=c.getImageData(105,116,5,5).data,colors=[];for(let i=0;i<px.length;i+=4)if(px[i+3]>240)colors.push(Array.from(px.slice(i,i+3)));colors.sort((a,b)=>a[1]-b[1]);faceColors[key]=colors.length?'rgb('+colors[colors.length>>1].join(',')+')':arm}
 arm=faceColors[key]}
-let lift=(1-hit)*Math.abs(Math.sin(time*4))*7,ax=49+hit*9,ay=-44-lift+hit*3,rot=.29+hit*1.46+Math.sin(time*4)*.07
-ctx.lineCap='round';ctx.beginPath();ctx.moveTo(31,-55-lift);ctx.lineTo(ax,ay+2);ctx.strokeStyle=arm;ctx.lineWidth=29;ctx.stroke()
+let lift=(1-hit)*Math.abs(Math.sin(time*4))*7,angle=hit*(p.tool===1?.18:.09),u=49*(1+.09*hit),v=-34*(1-.13*hit),sx=-14+u*Math.cos(angle)-v*Math.sin(angle),sy=-4-lift+u*Math.sin(angle)+v*Math.cos(angle),ax=sx+10+hit*3,ay=sy-4+hit*5,rot=.31+hit*1.39+Math.sin(time*4)*.05
+ctx.lineCap='round';ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ax,ay);ctx.strokeStyle=arm;ctx.lineWidth=20;ctx.stroke()
 ctx.save();ctx.translate(ax,ay);ctx.rotate(rot);if(anim>0&&strikeSkin)enchanted(strikeSkin);else if(relic)enchanted(relic);else hammer(ctx,p.tool)
 function fur(x,y,r){let g=ctx.createRadialGradient(x-4,y-6,1,x,y,r);g.addColorStop(0,'#ffffff44');g.addColorStop(.42,'#ffffff00');g.addColorStop(1,'#ffffff00');return g}
 
-oval(0,1,17,15,arm);oval(0,1,17,15,fur(0,1,18))
+ctx.scale(.78,.78);oval(0,1,17,15,arm);oval(0,1,17,15,fur(0,1,18))
 for(let k=-1;k<=1;k++){oval(7,k*7+1,10,5.5,arm);oval(7,k*7+1,10,5.5,fur(7,k*7+1,12))}
 ctx.rotate(-.38);oval(-8,-8,9,7,arm);oval(-8,-8,9,7,fur(-8,-8,12));ctx.restore();sparks(ax,ay,rot);ctx.restore()
 for(let a of particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=1060*S*dt;a.t-=dt;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.t*8);rect(0,0,a.w*S,a.w*.72*S,2,a.c);ctx.restore()}particles=particles.filter(a=>a.t>0)
 ctx.textAlign='center';ctx.font='900 '+Math.round(23*S)+'px system-ui';ctx.lineWidth=5;ctx.strokeStyle='#311759';for(let a of labels){a.t-=dt;let y=Y-(140+(.78-a.t)*125)*S;ctx.fillStyle=a.color;ctx.strokeText(a.text,a.x,y);ctx.fillText(a.text,a.x,y)}labels=labels.filter(a=>a.t>0)
 if(red||flash||warning){ctx.save();ctx.strokeStyle=trap==='green'&&!flash?'#24eb81':'#ff204e';ctx.lineWidth=red?27:16;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=17;ctx.strokeRect(0,0,W,H);ctx.restore()}
 }
-ready();requestAnimationFrame(draw)
+ready();requestAnimationFrame(draw);if(!p.nick)profile()
 </script></html>
