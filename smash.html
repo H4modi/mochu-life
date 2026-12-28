@@ -244,7 +244,7 @@ function sparks(ax,ay,rot){
  ctx.restore()
 }
 
-function smash(){if(!duel)impact();let weapon=relic?6+relics.findIndex(q=>q.name===relic.name):soundID(duel?0:p.tool);if(!carry){train(weapon);hitSound(weapon)}let mult=hard?2:1;
+function smash(){if(!duel)impact();let weapon=relic?6+relics.findIndex(q=>q.name===relic.name):soundID(duel?0:p.tool);if(!carry){train(weapon);hitSound(weapon);stamp(weapon)}let mult=hard?2:1;
 pace=time-lastStrike<.27?pace+1:1;lastStrike=time;
 
 let id=duel?0:p.tool,k=material(depth),force=id===3&&k===2?7:power[id]
@@ -356,7 +356,7 @@ let cards=names.map((n,i)=>{
 if(k&&i>=6&&i<8&&!list.includes(i))return '';let owned=list.includes(i),on=sel===i,locked=!owned&&(pr[i]==null||p.money<pr[i])
 return '<button class="tile '+(on?'chosen':'')+'" '+(locked?'disabled':'')+' onclick="buy('+k+','+i+')">'+(k?'<canvas width="256" height="170" id="hammer'+i+'"></canvas>':'<img alt="" src="'+pics[i].src+'">')+'<b>'+n.split(' •')[0]+'</b>'+(k?'<div class="desc">'+['Balanced for every floor','Heavy • One-hit concrete','Light • Fastest on glass','Spiked • 7 vs armor','Swift • Light impact','Slow • Breaks armor','Eclipse • Gravity','Tempest • Wind',...oddities.map(a=>a[4])][i]+'</div><div class="spec">Power '+power[i]+' · '+Math.round(speed[i]*1000)+' ms</div>':'<small>Lv '+stage(i)+'</small>')+'<span>'+(on?'Equipped':owned?'Equip':pr[i]==null?'Daily chest':'● '+pr[i])+'</span></button>'}).join('')
 show('<div class="shelf"><div class="top">Locker <em>● '+p.money+'</em><button aria-label="Close" onclick="panel.close()">✕</button></div><nav><button onclick="locker(1)" class="'+(k?'yellow':'')+'">Hammers</button><button onclick="locker(0)" class="'+(!k?'yellow':'')+'">Heroes · 30</button></nav></div><div class="tiles '+(k?'':'heroes')+'">'+cards+'</div>'+(k?'<p style="font-size:12px">Tap an unlocked hammer to hear it. Two hidden hammers reward depth and perfect releases.</p>':''))
-if(k){panel.insertAdjacentHTML('beforeend','<small>IN-RUN TRANSFORMATIONS</small><div class="tiles">'+relics.map((r,i)=>'<div class="tile"><canvas width=256 height=170 id="hammer'+(i+14)+'"></canvas><b>'+r.name+'</b><div class="spec">'+(r.floors?r.floors+' floors':r.secs+' seconds')+'</div></div>').join('')+'</div>')}
+if(k){panel.insertAdjacentHTML('beforeend','<small>IN-RUN TRANSFORMATIONS</small><div class="tiles">'+relics.map((r,i)=>'<div class="tile"><canvas width=256 height=170 id="hammer'+(i+20)+'"></canvas><b>'+r.name+'</b><div class="spec">'+(r.floors?r.floors+' floors':r.secs+' seconds')+'</div></div>').join('')+'</div>')}
 if(k)tools.concat(relics).forEach((_,i)=>{let e=$('hammer'+i);if(!e)return;let c=e.getContext('2d');c.translate(98,131);c.rotate(.59);c.scale(.76,.76);let id=soundID(i);forged(c,id);let info=document.createElement('div');info.className='spec';info.textContent='LV '+tier(id)+' • '+(tier(id)===5?'MAX':(p.mastery[id]||0)+'/'+steps[tier(id)]+' hits');e.after(info);e.onclick=()=>{unlock();hitSound(id)}})
 panel.scrollTop=scroll
 }
@@ -399,10 +399,10 @@ function fur(x,y,r){let g=ctx.createRadialGradient(x-4,y-6,1,x,y,r);g.addColorSt
 
 ctx.scale(.78,.78);oval(0,1,17,15,arm);oval(0,1,17,15,fur(0,1,18))
 for(let k=-1;k<=1;k++){oval(7,k*7+1,10,5.5,arm);oval(7,k*7+1,10,5.5,fur(7,k*7+1,12))}
-ctx.rotate(-.38);oval(-8,-8,9,7,arm);oval(-8,-8,9,7,fur(-8,-8,12));ctx.restore();sparks(ax,ay,rot);ctx.restore()
+ctx.rotate(-.38);oval(-8,-8,9,7,arm);oval(-8,-8,9,7,fur(-8,-8,12));ctx.restore();sparks(ax,ay,rot);trail();ctx.restore()
 for(let a of particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=1060*S*dt;a.t-=dt;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.t*8);rect(0,0,a.w*S,a.w*.72*S,2,a.c);ctx.restore()}particles=particles.filter(a=>a.t>0)
 ctx.textAlign='center';ctx.font='900 '+Math.round(23*S)+'px system-ui';ctx.lineWidth=5;ctx.strokeStyle='#311759';for(let a of labels){a.t-=dt;let y=Y-(140+(.78-a.t)*125)*S;ctx.fillStyle=a.color;ctx.strokeText(a.text,a.x,y);ctx.fillText(a.text,a.x,y)}labels=labels.filter(a=>a.t>0)
 if(red||flash||warning){ctx.save();ctx.strokeStyle=trap==='green'&&!flash?'#24eb81':'#ff204e';ctx.lineWidth=red?27:16;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=17;ctx.strokeRect(0,0,W,H);ctx.restore()}
 }
-</script><script src="evolve343.js"></script><script src="heroes357.js"></script><script src="vinyl347.js"></script><script src="forge360.js"></script><script src="duel352.js"></script><script>ready();requestAnimationFrame(draw);if(!p.nick)profile()
+</script><script src="evolve343.js"></script><script src="heroes357.js"></script><script src="vinyl347.js"></script><script src="forge361.js"></script><script src="duel352.js"></script><script>ready();requestAnimationFrame(draw);if(!p.nick)profile()
 </script></html>
