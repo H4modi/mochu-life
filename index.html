@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Mochu Life · Your little virtual friend</title><style>*{box-sizing:border-box}body{margin:0;color:#503126;background:#fffdf8;font:700 17px Nun,sans-serif}html{scroll-behavior:smooth}button,a{color:inherit;text-decoration:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button{border:0;background:none;padding:0}button:hover,a:hover{filter:brightness(.94)}button:active{transform:scale(.95)}svg{width:24px;height:24px}header,.brand,nav,.bot,.sound,#play,.row,#modes,#needs,#tools{display:flex;align-items:center;justify-content:center}header{max-width:1160px;margin:auto;padding:25px 28px;gap:18px}.brand,h1,h2,#play,article,#modes{font-family:Fred,sans-serif}.brand{gap:9px;font-size:29px;letter-spacing:-1px;margin-right:auto}.brand svg{width:46px;height:44px}nav{gap:36px;margin-right:22px}.sound,.bot,.row button,#room header button{background:#fffdf8;border:2px solid #5031261c;box-shadow:0 3px #60342210;height:46px;border-radius:50px}.sound,.row button{width:46px}.sound svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mute svg{opacity:.4}.mute:after{position:absolute;content:'';width:26px;height:3px;background:currentColor;transform:rotate(-45deg)}.bot{padding:0 21px;gap:8px}.bot svg{color:#409de2;width:21px}.hero{text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,#fffdf4 10%,#fff5df 82%);padding-bottom:88px}.title{display:inline-flex;align-items:center;position:relative;margin-top:23px}h1,h2,p{margin:0}h1{font-size:clamp(75px,8.6vw,122px);letter-spacing:-.046em;line-height:1.03;text-shadow:0 5px #f5ddbb}h1 span{color:#ff735e;text-shadow:0 5px #ffcaaa}.title svg{position:absolute;width:10%;height:60%;left:-11%;top:-6%;color:#ffa438;transform:rotate(-12deg)}.title svg:last-child{left:102%;top:8%;fill:#ffc44d;width:7%}.tag{font-size:clamp(18px,1.7vw,24px);margin:16px 0 0;color:#795744}.lineup{margin:18px auto 19px;position:relative;width:min(85vw,900px);aspect-ratio:2.62}.toy{position:absolute;bottom:3%;width:36%}.toy img{width:100%;display:block;position:relative}.toy:before,#pet:before{content:'';position:absolute;bottom:-1%;left:11%;width:78%;height:9%;background:radial-gradient(ellipse,#a3663e69,transparent 69%);filter:blur(3px)}.panda{left:1%;width:37%}.penguin{width:39%;left:30.5%;bottom:-1%;z-index:1}.bunny{right:2%;width:34%}.deco{position:absolute;width:5%;height:14%;fill:#ffbe36}.d1{left:-4%;top:43%}.d2{left:23%;top:2%;fill:#ff9284;transform:rotate(-16deg)}.d3{right:29%;top:23%;width:3.5%}.d4{right:-3%;top:27%;fill:#ff9284;transform:rotate(16deg)}.d5{right:1%;top:67%;width:3%;fill:#9ed5be}.d6{right:9%;top:-2%;color:#faab44;transform:rotate(50deg)}#play{position:relative;z-index:2;background:linear-gradient(#ff8167,#ff674f);color:white;font-size:29px;border-radius:50px;gap:13px;padding:17px 49px;margin:auto;box-shadow:0 6px #d94a38,0 11px 20px #d2603a36,inset 0 3px #ff9e89}#play:active{translate:0 4px}.wave{position:absolute;bottom:-1px;left:0;width:100%;height:74px}section{max-width:1160px;margin:0 auto;padding:30px 28px 60px}h2{font-size:44px;letter-spacing:-1.4px}.row{gap:12px}.row span{font-size:15px;background:#ffede0;color:#a45135;padding:6px 14px;border-radius:30px;margin-right:auto}.row button{font:32px/1 Nun}#gallery,#steps{display:flex;gap:18px;margin-top:26px}#gallery{overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none}article{flex:0 0 calc((100% - 72px)/5);border-radius:28px;text-align:center;padding:12px 8px 22px;font-size:22px;scroll-snap-align:start}article img{width:100%;display:block;margin-bottom:10px}#guide{text-align:center}#steps article{flex:1;background:#fff3e0;padding:20px}#steps p,footer{font:16px Nun;color:#77594b;margin:12px auto}#steps img{width:130px;margin:auto}footer{text-align:center;padding:25px}
+@media(max-width:720px){header{padding:18px 14px;gap:8px}.brand{font-size:21px;gap:4px}.brand svg{width:34px}nav{display:none}.sound,.bot,.row button{height:39px}.sound,.row button{width:39px}.bot{padding:0 11px;font-size:14px;gap:4px}.bot svg{width:17px}.title{margin-top:46px}h1{font-size:14vw}.tag{font-size:4vw;margin:14px 0 0}.lineup{width:107vw;left:-3.5vw;margin:56px 0 37px}.d1{left:7%;top:5%}.d4{right:29%;top:-15%}.d2{top:-15%}.d5{right:5%}.hero{padding-bottom:88px}#play{font-size:25px;padding:15px 39px}section{padding:18px 16px 44px}h2{font-size:30px}.row{gap:6px}.row h2{margin-right:auto}.row span{display:none}article{flex-basis:43%;font-size:19px}#gallery,#steps{gap:10px;margin-top:16px}#steps{display:grid;grid-template-columns:1fr 1fr}#steps article{padding:10px}#steps img{max-width:100%}}
+#room:not([hidden]){height:100dvh;overflow:hidden;background:repeating-linear-gradient(90deg,#fff0 0 54px,#fff2 54px 108px),linear-gradient(#ffe4bf 58%,#fff7dc 58% 60%,#efb685 60%,#ffdeb8);display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;isolation:isolate}#room header{margin:0 auto;padding:14px 6px;gap:9px}#room header button{padding:0 15px;font-size:15px}#room header .sound{padding:0}#needs{width:min(94%,540px);margin:auto;background:#fffdf5eb;padding:12px;border-radius:21px;gap:3%}#needs label{width:22%;font-size:14px;text-align:center}#needs div{margin-top:4px;background:#ecdfcf;border-radius:50px;overflow:hidden}#needs span{display:block;height:10px;border-radius:50px}#scene{flex:1;min-height:0;display:grid;place-items:center;position:relative;container-type:size}#window{position:absolute;top:9%;left:9%;background:linear-gradient(#81ccff,#dffaff);border:12px solid ivory;box-shadow:0 6px #ac673641;width:min(24vw,200px);height:40%;border-radius:100px 100px 16px 16px}#window:after,#window:before{content:'';position:absolute;inset:0 47%;background:ivory}#window:before{inset:52% 0 43%}#lamp{position:absolute;right:9%;top:5%;width:clamp(46px,10vw,90px);filter:drop-shadow(0 0 14px #fff);z-index:1}#lamp img,#pet img,#tools img{display:block;width:100%;pointer-events:none}#rug{position:absolute;bottom:1%;width:min(97%,640px);height:27%;border-radius:100%;background:#f79983;border:9px solid #ffbe9f;box-shadow:0 7px #bd715562,inset 0 0 0 5px #fce0b7}#pet{position:absolute;bottom:10%;width:min(88vw,84cqh,420px);aspect-ratio:1;touch-action:none;animation:breathe 3s infinite;transform-origin:bottom}#pet i,#pet b,#spots em{position:absolute;translate:-50% -50%;border-radius:50%}#pet i{width:7%;height:8.4%;background:radial-gradient(circle at 34% 28%,white 12%,transparent 15%),radial-gradient(circle at 65% 70%,#f9e1cc 5%,transparent 7%),#331d26;left:35.75%;top:55%;transform:translate(var(--x,0),var(--y,0))}#pet i+i{left:64.25%}#pet b{width:11%;height:7%;background:linear-gradient(#ffcd3d,#f18c13);top:61%;left:50%;box-shadow:0 2px 3px #61341342}#pet.open b,#pet.chew b{height:11%;border:5px solid orange;background:radial-gradient(ellipse at bottom,#ff8c87 35%,#682d31 39%)}#pet.chew b{animation:chew .22s 4}#pet.happy i,.night #pet i,#pet.tired i{height:2.7%;background:none;border-bottom:5px solid #402525}.happy i{rotate:180deg}#spots em{background:#8d553ccc;width:10%;height:8%;box-shadow:9px -5px #996143b0,-5px 6px #915131aa}#spots .clean{background:#fff;box-shadow:9px -5px #d8f7ff,-5px 6px white}#controls{background:ivory;border-radius:32px 32px 0 0;padding:14px 4px max(16px,env(safe-area-inset-bottom));text-align:center;box-shadow:0 -6px #7145260c}#tools{gap:15px;height:86px}#tools button{width:62px;touch-action:none;background:#ffead0;border-radius:20px;padding:10px;box-shadow:0 4px #ebcead}#modes{gap:6px}#modes button{padding:12px 18px;border-radius:22px;background:#ffefde}#modes .active{background:coral;color:white}.particle,.moving{position:fixed;pointer-events:none;z-index:8;width:36px;translate:-50% -50%;font:32px Fred;color:white}.moving{width:52px}.night #scene{filter:brightness(.76)}#room.night{background:linear-gradient(#424776 60%,#805e75 60%,#554365)}.night #window{background:#38436c}.night #lamp{filter:none}.night #pet{animation-duration:4s}@keyframes breathe{50%{scale:1.01 .978}}@keyframes chew{50%{scale:1 .25}}@media(max-width:540px){#room header{gap:5px}#room header button{font-size:12px;padding:0 10px;height:39px}#modes button{font-size:15px;padding:12px 10px}#message{font-size:14px}#lamp{right:5%}#window{left:4%;border-width:6px}}@media(max-height:620px){#room header{padding:4px}#controls{padding:5px}#tools{height:62px}#tools button{width:50px}#modes button{padding:6px}#needs{padding:5px}}
+:root{--cream:#fffdf8;--coral:#ff735e}body{background:var(--cream)}h1 span{color:var(--coral)}#modes .active{background:var(--coral)}#room button{touch-action:manipulation}#room #pet,#room #tools button{touch-action:none}#lamp:before{content:'';position:absolute;bottom:95%;left:49%;height:20vh;width:4px;background:#a97145;z-index:-1;pointer-events:none}#lamp{clip-path:inset(-3vh -30% -30%);overflow:visible}#lamp img{rotate:180deg}.night #lamp img{rotate:0deg}#scene{overflow:hidden}#room #lamp{clip-path:none}#window{overflow:hidden}#window:before{box-shadow:30px -40px 0 5px #fff6}#pet.tired.happy i{rotate:180deg}#room .moving{touch-action:none}
+@media(min-width:721px) and (max-height:780px){.title{margin-top:4px}h1{font-size:min(8vw,100px)}.lineup{width:min(85vw,112vh)}.tag{margin-top:10px}}
+@media(prefers-reduced-motion:no-preference){.toy img{animation:arrive .58s cubic-bezier(.2,.85,.42,1.28) backwards}.penguin img{animation-delay:.09s}.bunny img{animation-delay:.18s}@keyframes arrive{from{opacity:0;transform:translateY(15px) scale(.94)}}}
+</style><script>window.art=""</script><script src="art0.js"></script><script src="art1.js"></script><script src="art2.js"></script><script src="art3.js"></script><script src="art4.js"></script><script src="art5.js"></script><script src="art6.js"></script><script src="art7.js"></script><script src="art8.js"></script><script src="art9.js"></script><script src="art10.js"></script><script src="art11.js"></script><script src="art12.js"></script><script src="art13.js"></script><script>window.assets=JSON.parse("["+art.split("Object.assign(window.assets,").join("").split(");").join(",").slice(0,-1)+"]").reduce((a,b)=>Object.assign(a,b),{});</script></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="star" viewBox="0 0 60 60"><path d="M26 6Q30 -3 34 6Q38 22 53 25Q65 30 53 34Q38 38 34 53Q30 65 26 53Q22 38 7 34Q-5 30 7 25Q22 22 26 6"/></symbol>
+<symbol id="heart" viewBox="0 0 60 60"><path d="M30 54C-27 21 14 -9 30 15C49 -9 85 24 30 54"/></symbol>
+<symbol id="rays" viewBox="0 0 60 60"><path d="M10 28l18 5M29 7l9 15M52 7l-2 10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="7"/></symbol>
+</defs></svg>
+<main id="home"><div class="hero"><header><a class="brand" href="#"><svg viewBox="0 0 52 48"><path fill="#543629" d="M2 28C2 -6 50 -6 50 28Q50 45 26 45T2 28"/><path fill="#fff9e8" d="M26 18C8 3 -4 41 26 41S44 3 26 18"/><g fill="#493027"><circle cx="17" cy="26" r="2.7"/><circle cx="35" cy="26" r="2.7"/></g><ellipse cx="26" cy="31" rx="5" ry="3" fill="#ffae32"/></svg>Mochu Life</a><nav><a href="#friends">Friends</a><a href="#guide">How to Play</a></nav><button class="sound" aria-label="Sound on"><svg><use href="#audio"/></svg></button><a class="bot" href="https://t.me/MochuLifeBot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 10L21 3Q23 2 22 6L19 20Q18 22 16 20L10 16Q9 15 11 13L18 7 8 13Q7 14 5 13L2 12Q0 11 2 10"/></svg>Open Bot</a></header>
+<div class="title"><svg><use href="#rays"/></svg><h1>Mochu <span>Life</span></h1><svg><use href="#star"/></svg></div>
+<p class="tag">A tiny friend to feed, cuddle, and play with.</p>
+<div class="lineup"><svg class="deco d1"><use href="#star"/></svg><svg class="deco d2"><use href="#heart"/></svg><svg class="deco d3"><use href="#star"/></svg><svg class="deco d4"><use href="#heart"/></svg><svg class="deco d5"><use href="#star"/></svg><svg class="deco d6"><use href="#rays"/></svg>
+<div class="toy panda"><img data-art="1.webp" alt="Lavender panda"></div><div class="toy penguin"><img data-art="0.webp" alt="Penguin in a blue beanie"></div><div class="toy bunny"><img data-art="2.webp" alt="Orange bunny"></div></div>
+<button id="play"><svg viewBox="0 0 24 24"><path fill="white" d="M4 5Q4 0 9 3L21 10Q24 12 21 14L9 21Q4 24 4 19Z"/></svg>Play Now</button>
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#fffdf8" d="M0 23Q145 84 340 48T710 48T1080 48T1440 23V90H0Z"/></svg></div>
+<section id="friends"><div class="row"><h2>Mochu Friends</h2><span>18 friends</span><button id="prev" aria-label="Previous friends">‹</button><button id="next" aria-label="Next friends">›</button></div><div id="gallery"></div></section>
+<section id="guide"><h2>How to Play</h2><div id="steps"></div></section><footer>Mochu Life · Playtest</footer></main>
+<main id="room" hidden><header><button id="back">‹ Home</button><button id="test">Test Sound</button><button class="sound" aria-label="Sound on"><svg><use href="#audio"/></svg></button></header><div id="needs"></div><div id="scene"><div id="window"></div><button id="lamp" aria-label="Switch lamp">💡</button><div id="rug"></div><button id="pet" aria-label="Pet Mochu"><img draggable="false" data-art="18.webp" alt=""><i></i><i></i><b></b><span id="spots"></span></button></div><div id="controls"><div id="message" role="status"></div><div id="tools"></div><div id="modes"></div></div></main>
+<script>document.querySelectorAll('[data-art]').forEach(n=>n.src=assets[n.dataset.art]);const el=id=>document.getElementById(id), pet=el('pet'), room=el('room'), gallery=el('gallery'),tools=el('tools'),message=el('message');
+const icon=char=>`<img draggable="false" alt="" src="${assets[`${char.codePointAt(0).toString(16)}.svg`]||""}">`;
+const friends='Penguin,Panda,Bunny,Alien,Cat,Honey Bear,Dragon,Fox,Frog,Koala,Mushroom,Axolotl,Tiger,Pirate Pup,Ghost,Octopus,Lion,Strawberry'.split(',');
+gallery.innerHTML=friends.map((name,index)=>`<article style="background:#${['dff1ff','eee5ff','ffe7cd','def4dc','ffe1df'][index%5]}"><img loading="lazy" src="${assets[`${index}.webp`]||""}" alt="">${name}</article>`).join('');
+for(const direction of [-1,1])el(direction===1?'next':'prev').onclick=()=>gallery.scrollBy({left:direction*gallery.clientWidth*.87,behavior:'smooth'});
+el('steps').innerHTML=['Snack time|Drag a treat to Mochu or tap it to feed.','Bubble bath|Rub soap on each muddy spot, then rinse.','Play together|Toss the ball or tickle Mochu’s tummy.','Sweet dreams|Tap the lamp to sleep. Tap again to wake up.'].map((item,index)=>`<article><img src="${assets[`${[17,2,1,0][index]}.webp`]||""}" alt="">${item.replace('|','<p>')}</p></article>`).join('');
+try{window.Telegram?.WebApp?.ready()}catch{}
+let audio,master,analyser,muted=false;
+function unlock(){
+ try{
+ if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)();master=audio.createGain();analyser=audio.createAnalyser();master.connect(analyser).connect(audio.destination);const silent=audio.createBufferSource();silent.buffer=audio.createBuffer(1,1,audio.sampleRate);silent.connect(master);silent.start()}
+ if(audio.state!=='running')audio.resume().catch(()=>{});
+ }catch{message.textContent='Audio unavailable in this browser.'}
+}
+for(const type of ['pointerdown','touchend','keydown','click'])document.addEventListener(type,unlock,true);
+function tone(start,end,duration=.15,delay=0,volume=.19,type='sine'){
+ if(!audio||muted)return;
+ const now=audio.currentTime+delay,osc=audio.createOscillator(),gain=audio.createGain();osc.type=type;osc.frequency.setValueAtTime(start,now);osc.frequency.exponentialRampToValueAtTime(end,now+duration);gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain).connect(master);osc.start(now);osc.stop(now+duration)
+}
+function sound(kind){
+ if(kind==='splash')for(let index=0;index<14;index++)tone(230+Math.random()*680,1400,.13,index*.026,.09);
+ else if(kind==='chomp')for(let index=0;index<3;index++){tone(480,83,.16,index*.22,.3,'triangle');tone(1300,213,.075,index*.22,.07,'sawtooth')}
+ else if(kind==='purr'||kind==='snore')for(let index=0;index<18;index++)tone((kind==='purr'?136:96)+26*Math.sin(index/5),64,.105,index*(kind==='purr'?.034:.063),.15,'triangle');
+ else if(kind==='bounce')tone(320,70,.25,0,.38);
+ else if(kind==='squeak'){tone(500,1150,.18);tone(880,480,.22,.12)}
+ else tone(530,830,.12)
+}
+document.addEventListener('click',event=>{if(event.target.closest('a,button'))sound()});
+function toggle(value){muted=value;if(master)master.gain.value=muted?0:1;document.querySelectorAll('.sound').forEach(button=>{button.classList.toggle('mute',muted);button.setAttribute('aria-label',muted?'Sound off':'Sound on')});if(!muted)sound('squeak')}
+document.querySelectorAll('.sound').forEach(button=>button.onclick=()=>toggle(!muted));el('test').onclick=()=>{toggle(false);sound('splash');say(audio?'Sound test: squeak and splash!':'Audio unavailable.')};
+let state={values:[62,71,78,73],time:Date.now(),score:0},night=false,mode=0,notice,expression,drag,ball;
+try{state=JSON.parse(localStorage.mochu)||state}catch{}
+const clamp=value=>Math.max(0,Math.min(100,value));
+function update(need,amount=0){
+ const now=Date.now(),minutes=Math.max(0,now-state.time)/60000;state.time=now;
+ state.values=state.values.map((value,index)=>clamp(value+(index===need?amount:0)+minutes*([-.36,-.21,-.32,night?80:-.24][index])));
+ el('needs').innerHTML=['Food','Clean','Joy','Energy'].map((name,index)=>`<label>${name}<div><span style="background:${['#ff935f','#50bcda','#ed7ba6','#91be60'][index]};width:${state.values[index]}%"></span></div></label>`).join('');
+ try{localStorage.mochu=JSON.stringify(state)}catch{}
+ pet.classList.toggle('tired',state.values[3]<28);if(state.values[1]<60&&!el('spots').children.length)dirty();
+}
+const hints=['Drag a snack to me or tap to feed.','Scrub each spot with soap, then rinse.','Stroke my head or tickle my tummy!','Throw the ball or tap to toss.','Tap the lamp to wake me.'];
+function showHint(){notice=null;const low=Math.min(...state.values);message.textContent=night?'Zzz… Tap the lamp to wake me.':low<28?['My tummy is rumbling!','All muddy! Bath time?','I could use a cuddle.','So sleepy… Turn off the lamp?'][state.values.indexOf(low)]:hints[mode]}
+function say(text){clearTimeout(notice);message.textContent=text;notice=setTimeout(showHint,3000)}
+function center(node=pet){const box=node.getBoundingClientRect();return {x:box.left+box.width/2,y:box.top+box.height/2,size:box.width}}
+function particle(char,x,y,count=6){for(let index=0;index<count;index++){
+ const item=document.createElement('span');item.className='particle';item.innerHTML=char==='Z'?'Z':icon(char);item.style.left=x+'px';item.style.top=y+'px';document.body.append(item);
+ const fall=char==='🍪'||char==='💧';item.animate([{transform:'scale(.25)'},{transform:`translate(${Math.random()*150-75}px,${(fall?1:-1)*(40+Math.random()*100)}px) scale(${char==='🍪'?.35:.9})`,opacity:0}],{duration:650+Math.random()*530,fill:'both'}).onfinish=()=>item.remove()
+}}
+function react(text,kind='happy'){mochuVoice(state.friend||0,kind==='chew'?'hungry':'tickle');
+ clearTimeout(expression);pet.classList.remove('happy','chew');void pet.offsetWidth;pet.classList.add(kind);expression=setTimeout(()=>pet.classList.remove(kind),900);pet.animate([{translate:'0'},{translate:'0 -6%',rotate:'-4deg'},{translate:'0'}],{duration:380});say(text)
+}
+function dirty(){el('spots').innerHTML=[[30,68],[69,46],[51,83]].map(([left,top])=>`<em style="left:${left}%;top:${top}%"></em>`).join('')}
+const groups=[['🍓','🍣','🍪','🥕'],['🧼','🚿'],['💕'],['🏀'],['💡']],names=['Strawberry','Sushi','Cookie','Carrot','Soap','Rinse','Cuddle','Ball','Wake'];
+function select(index){
+ mode=index;night=index===4;room.classList.toggle('night',night);el('lamp').innerHTML=icon(night?'🌙':'💡');if(night)snore();
+ if(mode===1&&!el('spots').children.length)dirty();
+ el('modes').innerHTML=['Feed','Wash','Pet','Ball','Sleep'].map((name,num)=>`<button class="${index===num?'active':''}" data-index="${num}">${night&&num===4?'Wake':name}</button>`).join('');
+ tools.innerHTML=groups[index].map(char=>`<button aria-label="${names[groups.flat().indexOf(char)]}" data-item="${char}">${icon(char)}</button>`).join('')+(index===3?`<span>Catches: ${state.score}</span>`:'');say(hints[index]);
+}
+function chooseMode(event){if(event.target.dataset.index){sound();update();select(night&&event.target.dataset.index==='4'?0:+event.target.dataset.index)}};
+el('modes').onpointerup=chooseMode;el('modes').onclick=event=>{if(!event.detail)chooseMode(event)};
+el('lamp').onclick=()=>{update();select(night?0:4);if(!night)react('Good morning!')};
+function snore(){mochuVoice(state.friend||0,"sleep");const pos=center();sound('snore');particle('Z',pos.x+pos.size*.28,pos.y,3)}
+setInterval(()=>{if(room.hidden)return;update();if(night)snore();else if(!notice){showHint();if(Math.min(...state.values)<28){let pos=center();particle(['🐟','🫧','💕','Z'][state.values.indexOf(Math.min(...state.values))],pos.x,pos.y,1)}}},3300);
+function stroke(x,y){let tickle=y>center().y+center().size*.2;particle('💕',x,y,3);sound(tickle?'squeak':'purr');react(tickle?'Hee hee! That tickles!':state.values[2]<35?'I missed you!':'Mmm… more cuddles!');update(2,7)}
+function scrub(x,y,tap){const available=[...el('spots').querySelectorAll('em:not(.clean)')];for(const spot of available){const pos=center(spot);if(tap||Math.hypot(pos.x-x,pos.y-y)<pos.size+15){spot.classList.add('clean');particle('🫧',pos.x,pos.y);sound('splash');say(available.length===1?'All soapy! Time to rinse.':'Keep scrubbing!');break}}}
+function apply(char,x,y,tap){
+ const pos=center(),distance=Math.hypot(x-pos.x,y-pos.y-pos.size*.11);
+ if(night)return el('lamp').click();
+ if(char==='💕')return stroke(x,y);
+ if(char==='🏀')return toss(x,y,tap);
+ if(char==='🧼')return scrub(x,y,tap);
+ if(!tap&&distance>pos.size*(char==='🚿'?.5:.21))return say('A little closer!');
+ if(char==='🚿'){
+ sound('splash');particle('💧',pos.x,pos.y,15);if(el('spots').querySelector('em:not(.clean)'))return say('Soap all three spots first!');el('spots').innerHTML='';update(1,60);react('Fresh and fluffy!');return
+ }
+ sound('chomp');particle('🍪',pos.x,pos.y+pos.size*.13,10);react(state.values[0]>92?'So full! Time to play?':state.values[0]<30?'I really needed that!':char==='🍣'?'My favorite!':'Nom nom nom!','chew');update(0,[15,24,10,17][groups[0].indexOf(char)])
+}
+function floating(char,x,y){let item=document.createElement('div');item.className='moving';item.innerHTML=icon(char);item.style.cssText+=`left:${x}px;top:${y}px`;document.body.append(item);return item}
+function toss(x,y,tap){
+ if(ball)return;const pos=center(),floor=el('scene').getBoundingClientRect().bottom-23;
+ if(tap){x=innerWidth*.12;y=floor-90}y=Math.min(y,floor);const item=ball=floating('🏀',x,y);sound('bounce');
+ const start=performance.now(),target=pos.y+pos.size*.23;
+ const caught=tap||Math.abs(x-pos.x)<pos.size*.45;
+ const landing=caught?pos.x:x<pos.x?25:innerWidth-25;
+ function frame(now){if(item!==ball)return;let time=Math.min(1,(now-start)/850),progress=Math.max(0,(time-.38)/.62);item.style.left=x+(landing-x)*time+'px';item.style.top=(time<.38?y+(floor-y)*(time/.38)**2:floor+(target-floor)*progress-100*Math.sin(progress*Math.PI))+'px';if(time>=.38&&!item.bounced){sound('bounce');item.bounced=true}if(time<1)return requestAnimationFrame(frame);item.remove();ball=null;if(!caught){sound('bounce');say('Almost! Aim closer to me.');return}state.score++;update(2,16);if(mode===3)tools.querySelector('span').textContent='Catches: '+state.score;sound('squeak');particle('✨',pos.x,target);react('Caught it! '+state.score+' catches!')}
+ requestAnimationFrame(frame)
+}
+function begin(event){const button=event.target.closest('button');if(!button||drag)return;const char=button.dataset.item||'💕';button.setPointerCapture(event.pointerId);drag={button,char,id:event.pointerId,x:event.clientX,y:event.clientY,last:0};sound()}
+pet.onpointerdown=tools.onpointerdown=begin;
+room.onpointermove=event=>{
+ if(!drag||event.pointerId!==drag.id)return;const {clientX:x,clientY:y}=event,{char}=drag,pos=center();if(!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<6)return;drag.moved=true;
+ if(char==='💕'){if(!night&&Date.now()-drag.last>320&&Math.hypot(x-pos.x,y-pos.y)<pos.size*.5){stroke(x,y);drag.last=Date.now()}return}
+ if(!drag.item)drag.item=floating(char,x,y);drag.item.style.left=x+'px';drag.item.style.top=y+'px';
+ if(groups[0].includes(char)){pet.style.setProperty('--x',Math.tanh((x-pos.x)/90)*6+'px');pet.style.setProperty('--y',Math.tanh((y-pos.y)/90)*6+'px');pet.classList.toggle('open',Math.hypot(x-pos.x,y-pos.y-pos.size*.11)<pos.size*.31)}
+ if(char==='🧼')scrub(x,y,false)
+};
+room.onpointercancel=room.onpointerup=event=>{if(!drag||drag.id!==event.pointerId)return;const {char,item,moved}=drag;item?.remove();drag=null;pet.removeAttribute('style');pet.classList.remove('open');if(event.type==='pointerup'&&!(moved&&char==='💕'))apply(char,event.clientX,event.clientY,!moved)};
+room.addEventListener('click',event=>{let button=event.target.closest('button');if(event.detail===0&&(button===pet||button?.dataset.item)){let pos=center();apply(button.dataset.item||'💕',pos.x,pos.y,true)}});
+el('play').onclick=()=>{el('home').hidden=true;room.hidden=false;scrollTo(0,0);update();select(0);greet()};
+const profiles=[
+[510,'sine',.12,[1,1.44,.81]],[170,'triangle',.3,[1,.69]],[660,'sine',.079,[1,1.2,1.1,1.6]],[410,'sine',.16,[1,2.1,.7,1.4]],[370,'triangle',.24,[.8,1.6,.7]],[199,'sine',.2,[1,1.1,.9]],[112,'triangle',.27,[1.45,1,.55]],[460,'triangle',.105,[1.3,.9,1.4,.8]],[152,'triangle',.13,[.7,1.6,.66]],[240,'sine',.29,[1,.9,1.16]],[585,'sine',.19,[1,.52]],[740,'sine',.105,[1,.75,1.48]],[128,'triangle',.18,[1.25,.8,.61]],[280,'triangle',.11,[.9,1.48,.86,1.6]],[455,'sine',.36,[1,1.28,.64]],[325,'sine',.09,[.6,1,1.56,1.85,.71]],[95,'triangle',.32,[.8,1.39,.61]],[830,'sine',.08,[1,.82,1.23,1.28]]]
+let lastCall=-1000
+function mochuVoice(id,emotion='happy',preview=false){
+if(!audio||muted||!profiles[id]||(!preview&&performance.now()-lastCall<950))return
+lastCall=performance.now()
+const [pitch,type,speed,shape]=profiles[id], sleepy=emotion==='sleep',rate=speed*(sleepy?1.6:emotion==='tickle'?.74:1),base=pitch*(sleepy?.65:emotion==='tickle'?1.23:emotion==='hungry'?.8:1)
+shape.forEach((part,j)=>{const start=base*part,end=base*(shape[j+1]??(sleepy?.46:emotion==='hungry'?.65:1.12));tone(start,end,rate*1.3,j*rate,.14,type);tone(start*(2+id%4*.18),end*2,rate*.75,j*rate,.026,'sine')})
+}
+
+el('back').onclick=()=>{update();night=false;ball?.remove();ball=null;room.hidden=true;el('home').hidden=false};
+let lastActive=Date.now(),lastCue=0;
+function greet(){const again=!!state.visited;state.visited=Date.now();lastActive=Date.now();update();react(again?'Welcome back!':'Time to play!')}
+room.addEventListener('pointerdown',()=>lastActive=Date.now())
+room.addEventListener('pointermove',ev=>{if(night||drag)return;let pos=center();pet.style.setProperty('--x',Math.tanh((ev.clientX-pos.x)/90)*5+'px');pet.style.setProperty('--y',Math.tanh((ev.clientY-pos.y)/90)*4+'px')})
+function idle(){setTimeout(idle,3600+Math.random()*5600);if(room.hidden||night||document.hidden||drag||ball||Date.now()-lastActive<3200)return;
+let low=Math.min(...state.values),need=state.values.indexOf(low),side=Math.random()>.5?1:-1;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)pet.animate([{rotate:'0deg',scale:'1'},{rotate:side*6+'deg',scale:need===3?'1.03 .94':'.97 1.04'},{rotate:'0deg',scale:'1'}],{duration:1450,easing:'ease-in-out'});
+pet.style.setProperty('--x',side*4+'px');
+if(Date.now()-lastCue>32000&&Date.now()-lastActive>12000){lastCue=Date.now();let pos=center();particle(low<35?['🍓','🧼','💕','Z'][need]:'🏀',pos.x,pos.y-pos.size*.22,1);if(low<35)showHint()}}
+idle()
+
+const enter=el('play').onclick;
+function pick(i){state.friend=i;pet.querySelector('img').src=assets[(i||18)+'.webp'];pet.querySelectorAll('i,b').forEach(n=>n.style.display=i?'none':'');enter();mochuVoice(i,'happy',true)}
+Array.from(gallery.children).forEach((n,i)=>{n.style.cursor='pointer';n.onclick=()=>pick(i)})
+el('play').onclick=()=>{if(state.friend!=null)return pick(state.friend);el('friends').querySelector('h2').textContent='Pick a friend';el('friends').scrollIntoView()}
+</script></body></html>
