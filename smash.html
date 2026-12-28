@@ -87,7 +87,7 @@ function rollRelic(){
  relic={...relics[i],rank:i===4?'MYTHIC':i<2?'RARE':'LEGENDARY'};ttl=relic.secs||0;activated=false;banner()
  tone(330,660,.24,.13);tone(495,990,.22,.13,'triangle',.11);if(i>=2)tone(660,1320,.35,.16,'triangle',.23)
 }
-function enchanted(r){hammer(ctx,6+relics.findIndex(a=>a.name===r.name))}
+function enchanted(r){forged(ctx,6+relics.findIndex(a=>a.name===r.name))}
 let trap='',span=0,last='',prior='',carry=0,miss=false
 function resetRun(){trap=last=prior='';carry=beam=0;miss=false;$('lives').hidden=false}
 function signal(type){
@@ -104,7 +104,7 @@ function laser(){
 function lose(){
  heat=combo=0;flash=.32;hp=depth>=1000?0:hp-1
  tone(200,25,.42,.18,'sawtooth')
- if(!hp){$('lives').textContent='♡♡♡';end(false);return}
+ if(!hp){$('lives').textContent=hard?'♡':'♡♡♡';end(false);return}
  pop('−1 HEART','#ff8994');hud()
 }
 function gate(){
@@ -155,8 +155,8 @@ function hazardArt(){
  ctx.restore()
 }
 function ready(){document.body.classList.add("home");resetRun();fx=strikeSkin=null;beam=0;$('daily').hidden=$('ranks').hidden=false;$('daily').textContent=p.day===new Date().toDateString()?'Daily':'Daily ✦';clearRelic();dry=shake=0;wound=fallen=0;mode='ready';depth=0;hp=3;rage=warning=anim=flash=0;particles=[];labels=[];$('hud').innerHTML='<small>M O C H U</small><h1>SMASH!</h1><p>BEST '+p.best+' • FLOOR '+(p.deep||0)+'</p><button id=profile onclick="profile()"></button>';$('profile').textContent=(p.nick||'Guest')+' · Edit name';$('lives').textContent='♥♥♥';$('shop').hidden=false;$('pause').textContent='How to play';cue('HOLD TO SMASH',tools[p.tool].split(' •')[0]+' • Red: lift • Green: hold');save()}
-function start(){document.body.classList.remove("home");resetRun();$('daily').hidden=$('ranks').hidden=true;perfect=false;wound=fallen=0;mode='play';twin=0;depth=points=heat=combo=earned=rage=warning=delay=elapsed=0;next=7;hp=3;$('hud').innerHTML='<small id=floor></small><div id=score></div><div id=bar><div id=heat></div></div><small id=stat></small>';$('shop').hidden=true;$('pause').textContent='Pause';hud()}
-function hud(){$('lives').textContent='♥'.repeat(hp)+'♡'.repeat(3-hp);$('score').textContent=points.toLocaleString();$('floor').textContent=worlds[Math.floor(depth/100)%4]+' • FLOOR '+depth+' • '+Math.floor(elapsed)+'s';$('heat').style.width=(rage?rage/3.2*100:heat)+'%';$('stat').textContent=rage?'OVERDRIVE ×3':['GLASS','CONCRETE','ARMOR'][material(depth)]+' • '+(durability(depth)-wound)+' HP • '+combo+'×';if(beam)cue(tonHit?'HIT!':'SAFE!',trap==='green'?'Keep holding':'Wait for clear',tonHit?'#d81e48':'#078966')
+function start(){document.body.classList.remove("home");resetRun();$('daily').hidden=$('ranks').hidden=true;perfect=false;wound=fallen=0;mode='play';twin=0;depth=points=heat=combo=earned=rage=warning=delay=elapsed=0;next=7;hp=hard?1:3;$('hud').innerHTML='<small id=floor></small><div id=score></div><div id=bar><div id=heat></div></div><small id=stat></small>';$('shop').hidden=true;$('pause').textContent='Pause';hud()}
+function hud(){$('lives').textContent=hard?'♥ ×2':'♥'.repeat(hp)+'♡'.repeat(3-hp);$('score').textContent=points.toLocaleString();$('floor').textContent=worlds[Math.floor(depth/100)%4]+' • FLOOR '+depth+' • '+Math.floor(elapsed)+'s';$('heat').style.width=(rage?rage/3.2*100:heat)+'%';$('stat').textContent=rage?'OVERDRIVE ×3':['GLASS','CONCRETE','ARMOR'][material(depth)]+' • '+(durability(depth)-wound)+' HP • '+combo+'×';if(beam)cue(tonHit?'HIT!':'SAFE!',trap==='green'?'Keep holding':'Wait for clear',tonHit?'#d81e48':'#078966')
 else if(warning){
 if(trap==='green')cue('HOLD!','Green • Keep your combo','#008653')
 else if(trap==='tnt')cue('TNT • RELEASE!',warning.toFixed(1)+'s • Stay off until clear','#bc3618')
@@ -244,20 +244,20 @@ function sparks(ax,ay,rot){
  ctx.restore()
 }
 
-function smash(){impact();clang(relic?6+relics.findIndex(q=>q.name===relic.name):soundID(p.tool));
+function smash(){impact();let weapon=relic?6+relics.findIndex(q=>q.name===relic.name):soundID(p.tool);if(!carry){train(weapon);hitSound(weapon)}let mult=hard?2:1;
 pace=time-lastStrike<.27?pace+1:1;lastStrike=time;
 
 let id=p.tool,k=material(depth),force=id===3&&k===2?7:power[id]
 let extra=carry;let count=extra||relic?.floors||1;carry=0;if(extra)force=7
 if(relic){activated=true;force=relic.force||7}
 delay=rage?.115:(relic?.pace||speed[id]);hitTime=Math.min(.22,delay);anim=hitTime
-if(!rage&&wound+force<durability(depth)){wound+=force;tone(380,69,.14,.13,'triangle');tone(150,53,.12,.15);hud();return}
+if(!rage&&wound+force<durability(depth)){wound+=force;save();tone(380,69,.14,.13,'triangle');tone(150,53,.12,.15);hud();return}
 wound=0;fallen=.16;let total=0
 if(count>1&&!extra){pop('+'+count+' FLOORS!',relic.color);shake=.24;tone(180,24,.5,.32,'triangle');clearRelic()}
 for(let step=0;step<count;step++){depth++;combo++;grow();
-if(depth%25===0){earned+=20;p.money+=20;pop('VAULT +20','#ffdf68');tone(840,1820,.3)}
-let n=(10+Math.min(30,combo))*(rage?3:1);points+=n;total+=n;if(depth%4===0){earned++;p.money++}if(!rage)heat=Math.min(100,heat+3);if(heat>=100){rage=3.2;heat=0;tone(210,1400,.48,.21,'triangle');pop('OVERDRIVE!','#ffe355')}
-if(depth>(p.deep||0))p.recordPet=p.pet;p.deep=Math.max(p.deep||0,depth);p.best=Math.max(p.best,points);if(depth%30===0){earned+=5;p.money+=5;pop('ZONE '+(1+depth/30)+' • +5 COINS','#ffde6b');tone(420,1250,.45,.16)}if(depth===1000){carry=count-step-1;break}}
+if(depth%25===0){earned+=20*mult;p.money+=20*mult;pop('VAULT +'+20*mult,'#ffdf68');tone(840,1820,.3)}
+let n=(10+Math.min(30,combo))*(rage?3:1);points+=n;total+=n;if(depth%4===0){earned+=mult;p.money+=mult}if(!rage)heat=Math.min(100,heat+3);if(heat>=100){rage=3.2;heat=0;tone(210,1400,.48,.21,'triangle');pop('OVERDRIVE!','#ffe355')}
+if(depth>(p.deep||0))p.recordPet=p.pet;p.deep=Math.max(p.deep||0,depth);p.best=Math.max(p.best,points);if(depth%30===0){earned+=5*mult;p.money+=5*mult;pop('ZONE '+(1+depth/30)+' • +'+5*mult+' COINS','#ffde6b');tone(420,1250,.45,.16)}if(depth===1000){carry=count-step-1;break}}
 for(let i=0;i<(count>1?60:23);i++)particles.push({x:X+(Math.random()-.5)*200*S,y:Y,vx:(Math.random()-.5)*730*S,vy:-(80+Math.random()*440)*S,t:.65+Math.random()*.28,c:['#ffcf55','#97edff','#ec7cff','#fff'][i%4],w:3+Math.random()*10})
 if(count===1&&combo%5===0)pop(combo+'× COMBO','#fff');else if(count===1)pop('+'+total,'#ffdf50')
 save()
@@ -269,7 +269,7 @@ function tick(dt){if(beam){beam=Math.max(0,beam-dt);if(!beam)hud();return}if(car
 if(warning)return resolve(dt)
 if(held&&delay<=0)smash()}
 function show(html){up();panel.innerHTML=html;if(!panel.open)panel.showModal()}
-function end(win){clearRelic();mode='end';p.best=Math.max(p.best,points);if(win){earned+=15;p.money+=15}save();tone(win?400:255,win?1600:54,.65,.21);show('<small>'+depth+' FLOORS • '+Math.ceil(elapsed)+' SEC</small><h2>'+(win?'Tower smashed!':'Tower wins!')+'</h2><h1>'+points+'</h1><p>Best '+p.best+' • Deepest '+p.deep+'<br>+'+earned+' coins</p><button class=yellow onclick="panel.close();ready();start()">Play again</button><button onclick="panel.close();ready()">Home</button>')}
+function end(win){clearRelic();mode='end';p.best=Math.max(p.best,points);if(win){earned+=15;p.money+=15}save();tone(win?400:255,win?1600:54,.65,.21);show('<small>'+(hard?'HARDCORE • ':'')+depth+' FLOORS • '+Math.ceil(elapsed)+' SEC</small><h2>'+(win?'Tower smashed!':'Tower wins!')+'</h2><h1>'+points+'</h1><p>Best '+p.best+' • Deepest '+p.deep+'<br>+'+earned+' coins</p><button class=yellow onclick="panel.close();ready();start()">Play again</button><button onclick="panel.close();ready()">Home</button>')}
 function guide(){
  let data=[['red','RED • RELEASE','Lift when the edges turn red. The final 0.18s earn double points.'],['green','GREEN • HOLD','During a combo, hold while the edges glow green. Lifting even briefly costs a heart.'],['tnt','TNT • HANDS OFF','Lift before zero. Wait for the explosion to clear before smashing again.'],['final','FLOOR 1,000','The tower pauses for a briefing. Hearts disappear. From here, one mistake ends the run.']]
  let keep=[trap,beam,warning,span,depth,held,particles,labels,fx,relic,anim,flash,shake,fallen,wound],html=''
@@ -289,7 +289,7 @@ function guide(){
  }finally{[trap,beam,warning,span,depth,held,particles,labels,fx,relic,anim,flash,shake,fallen,wound]=keep;ctx.restore()}
  draw(prev,true);return html
 }
-function pause(){if(panel.open||mode==='end')return;let picsGuide=guide();show('<button style="position:sticky;top:0" class=yellow onclick="panel.close()">'+(mode==='play'?'Resume':'Got it')+'</button>'+(mode==='play'?'<button onclick="quit()">Exit to menu</button>':'')+'<h2>How to Play</h2><p>Hold to smash. Watch the colors!</p>'+picsGuide+'<p>Vaults pay 20 coins every 25 floors. Three hearts per run. Lost hearts never refill. Weather changes every 40 floors. Worlds change every 100 floors. Each hero evolves at 50, 200, 500 and 1,000 total floors. Mythic Aurora breaks 25 floors. In Overdrive, keep smashing! Blue glass: 1 HP. Concrete: 4 HP. Striped armor: 7 HP. Pick your hammer in the Locker. Endless tower. Every 30 floors earns 5 bonus coins.</p><p>Dodge lasers for a random hammer. Guaranteed by the third eligible dodge. Timers start on your first hit and pause on red. Volt: 4s of speed. Comet: 4 floors. Inferno: 3s of armor smashing. Titan: 10 floors. Keep your three hearts as long as you can.</p><button class=yellow onclick="panel.close()">Got it</button>')}
+function pause(){if(panel.open||mode==='end')return;let picsGuide=guide();show('<button style="position:sticky;top:0" class=yellow onclick="panel.close()">'+(mode==='play'?'Resume':'Got it')+'</button>'+(mode==='play'?'<button onclick="quit()">Exit to menu</button>':'')+'<h2>How to Play</h2><p>Hold to smash. Watch the colors!</p>'+picsGuide+'<p>Vaults pay 20 coins every 25 floors. Classic: 3 lives. Hardcore: 1 life, double run coins. Hammer looks, effects and sounds evolve at 50, 200, 500 and 1,000 hits. Lost hearts never refill. Weather changes every 40 floors. Worlds change every 100 floors. Each hero evolves at 50, 200, 500 and 1,000 total floors. Mythic Aurora breaks 25 floors. In Overdrive, keep smashing! Blue glass: 1 HP. Concrete: 4 HP. Striped armor: 7 HP. Pick your hammer in the Locker. Endless tower. Every 30 floors earns 5 bonus coins.</p><p>Dodge lasers for a random hammer. Guaranteed by the third eligible dodge. Timers start on your first hit and pause on red. Volt: 4s of speed. Comet: 4 floors. Inferno: 3s of armor smashing. Titan: 10 floors. Keep your three hearts as long as you can.</p><button class=yellow onclick="panel.close()">Got it</button>')}
 $('pause').onclick=pause;document.onvisibilitychange=()=>{if(document.hidden&&mode==='play')pause()};panel.oncancel=e=>{if(mode==='end')e.preventDefault()}
 $('audio').onclick=()=>{unlock();p.mute=!p.mute;save();tone(420,910,.24)}
 function hammer(g,i){
@@ -349,7 +349,7 @@ if(k&&i>=6&&!list.includes(i))return '';let owned=list.includes(i),on=sel===i,lo
 return '<button class="tile '+(on?'chosen':'')+'" '+(locked?'disabled':'')+' onclick="buy('+k+','+i+')">'+(k?'<canvas width="256" height="170" id="hammer'+i+'"></canvas>':'<img alt="" src="'+pics[i].src+'">')+'<b>'+n.split(' •')[0]+'</b>'+(k?'<div class="desc">'+['Balanced for every floor','Heavy • One-hit concrete','Light • Fastest on glass','Spiked • 7 vs armor','Swift • Light impact','Slow • Breaks armor','Eclipse • Gravity','Tempest • Wind'][i]+'</div><div class="spec">Power '+power[i]+' · '+Math.round(speed[i]*1000)+' ms</div>':'<small>Lv '+stage(i)+'</small>')+'<span>'+(on?'Equipped':owned?'Equip':pr[i]==null?'Daily chest':'● '+pr[i])+'</span></button>'}).join('')
 show('<div class="shelf"><div class="top">Locker <em>● '+p.money+'</em><button aria-label="Close" onclick="panel.close()">✕</button></div><nav><button onclick="locker(1)" class="'+(k?'yellow':'')+'">Hammers</button><button onclick="locker(0)" class="'+(!k?'yellow':'')+'">Heroes</button></nav></div><div class="tiles '+(k?'':'heroes')+'">'+cards+'</div>'+(k?'<p style="font-size:12px">Tap an unlocked hammer to hear it. Two hidden hammers reward depth and perfect releases.</p>':''))
 if(k){panel.insertAdjacentHTML('beforeend','<small>IN-RUN TRANSFORMATIONS</small><div class="tiles">'+relics.map((r,i)=>'<div class="tile"><canvas width=256 height=170 id="hammer'+(i+8)+'"></canvas><b>'+r.name+'</b><div class="spec">'+(r.floors?r.floors+' floors':r.secs+' seconds')+'</div></div>').join('')+'</div>')}
-if(k)tools.concat(relics).forEach((_,i)=>{let e=$('hammer'+i);if(!e)return;let c=e.getContext('2d');c.translate(98,131);c.rotate(.59);c.scale(.76,.76);if(i===6||i===7)secret(c,i);else hammer(c,soundID(i));e.onclick=()=>{unlock();clang(soundID(i))}})
+if(k)tools.concat(relics).forEach((_,i)=>{let e=$('hammer'+i);if(!e)return;let c=e.getContext('2d');c.translate(98,131);c.rotate(.59);c.scale(.76,.76);let id=soundID(i);forged(c,id);let info=document.createElement('div');info.className='spec';info.textContent='LV '+tier(id)+' • '+(tier(id)===5?'MAX':(p.mastery[id]||0)+'/'+steps[tier(id)]+' hits');e.after(info);e.onclick=()=>{unlock();hitSound(id)}})
 panel.scrollTop=scroll
 }
 function buy(k,i){let list=k?p.tools:p.pets,c=(k?prices:cost)[i];if(!list.includes(i)){if(c==null||p.money<c)return;p.money-=c;list.push(i)}p[k?'tool':'pet']=i;save();cue("HOLD TO SMASH",tools[p.tool].split(" •")[0]+" • Red: lift • Green: hold");locker()}
@@ -369,7 +369,7 @@ for(let j=0;j<5;j++){let x=-101+j*42;rect(x,17,34,47,12,'#baaaf1');rect(x,15,34,
 rect(-124,0,248,17,8,shade('#996fb9','#fff4ff','#f2d9ff','#9c83cb'))
 rect(-123,-2,246,13,6,shade('#d9c7fc','#fffbff','#fff3ff','#d1b6f3'))
 if(kind){rect(-125,0,250,16,1,arm?'#494653':'#a8a59f');rect(-125,12,250,5,0,'#303344');for(let k=-117;k<121;k+=16)oval(k,7,2,2,'#494e57');if(arm)for(let k=-116;k<116;k+=19){ctx.fillStyle='#ffb635';ctx.beginPath();ctx.moveTo(k,1);ctx.lineTo(k+9,1);ctx.lineTo(k+2,12);ctx.lineTo(k-7,12);ctx.fill()}}
-if((depth+i+1)%25===0){rect(-116,17,232,39,5,'#ffcb48');rect(-109,21,218,31,4,'#572f22');ctx.fillStyle='#ffde78';ctx.font='900 17px system-ui';ctx.textAlign='center';ctx.fillText('◆  VAULT +20  ◆',0,43)}
+if((depth+i+1)%25===0){rect(-116,17,232,39,5,'#ffcb48');rect(-109,21,218,31,4,'#572f22');ctx.fillStyle='#ffde78';ctx.font='900 17px system-ui';ctx.textAlign='center';ctx.fillText(hard?'◆ VAULT +40 ◆':'◆ VAULT +20 ◆',0,43)}
 if(!i&&wound){ctx.strokeStyle='#f0fbff';ctx.lineWidth=1.5;for(let j=0;j<Math.min(6,wound+1);j++){ctx.beginPath();ctx.moveTo(65,0);ctx.lineTo(50-j*12,19+j);ctx.lineTo(64-j*15,32);ctx.lineTo(38-j*21,54);ctx.stroke()}}
 ctx.restore()}
 ctx.save();ctx.translate(0,-drop)
@@ -386,7 +386,7 @@ if(!faceColors[key]){let c=document.createElement('canvas').getContext('2d');c.d
 arm=faceColors[key]}
 let lift=(1-hit)*Math.abs(Math.sin(time*4))*7,angle=hit*(p.tool===1?.18:.09),u=49*(1+.09*hit),v=-34*(1-.13*hit),sx=-14+u*Math.cos(angle)-v*Math.sin(angle),sy=-4-lift+u*Math.sin(angle)+v*Math.cos(angle),ax=sx+10+hit*3,ay=sy-4+hit*5,rot=.31+hit*1.39+Math.sin(time*4)*.05
 ctx.lineCap='round';ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ax,ay);ctx.strokeStyle=arm;ctx.lineWidth=20;ctx.stroke()
-ctx.save();ctx.translate(ax,ay);ctx.rotate(rot);if(anim>0&&strikeSkin)enchanted(strikeSkin);else if(relic)enchanted(relic);else if(p.tool>=6)secret(ctx,p.tool);else hammer(ctx,p.tool)
+ctx.save();ctx.translate(ax,ay);ctx.rotate(rot);if(anim>0&&strikeSkin)enchanted(strikeSkin);else if(relic)enchanted(relic);else forged(ctx,soundID(p.tool))
 function fur(x,y,r){let g=ctx.createRadialGradient(x-4,y-6,1,x,y,r);g.addColorStop(0,'#ffffff44');g.addColorStop(.42,'#ffffff00');g.addColorStop(1,'#ffffff00');return g}
 
 ctx.scale(.78,.78);oval(0,1,17,15,arm);oval(0,1,17,15,fur(0,1,18))
@@ -396,5 +396,5 @@ for(let a of particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=1060*S*dt;a.t-=dt;ctx.sa
 ctx.textAlign='center';ctx.font='900 '+Math.round(23*S)+'px system-ui';ctx.lineWidth=5;ctx.strokeStyle='#311759';for(let a of labels){a.t-=dt;let y=Y-(140+(.78-a.t)*125)*S;ctx.fillStyle=a.color;ctx.strokeText(a.text,a.x,y);ctx.fillText(a.text,a.x,y)}labels=labels.filter(a=>a.t>0)
 if(red||flash||warning){ctx.save();ctx.strokeStyle=trap==='green'&&!flash?'#24eb81':'#ff204e';ctx.lineWidth=red?27:16;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=17;ctx.strokeRect(0,0,W,H);ctx.restore()}
 }
-</script><script src="evolve343.js"></script><script src="vinyl347.js"></script><script>ready();requestAnimationFrame(draw);if(!p.nick)profile()
+</script><script src="evolve343.js"></script><script src="vinyl347.js"></script><script src="forge351.js"></script><script>ready();requestAnimationFrame(draw);if(!p.nick)profile()
 </script></html>
